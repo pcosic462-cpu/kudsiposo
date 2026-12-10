@@ -8,7 +8,6 @@
   var wrap = document.createElement("section");
   wrap.id = "kud-cta-wrap";
   wrap.innerHTML =
-    '<div class="kud-emb" aria-hidden="true"></div>' +
     '<button type="button" id="kud-cta"><span class="band1"><span class="line1"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M22 4h20l4 7h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4h12z" fill="#f4eddd"/><circle cx="32" cy="29" r="13" fill="#e3241a"/><circle cx="32" cy="29" r="9" fill="#11100e"/><circle cx="28.5" cy="25.5" r="3" fill="#f4eddd"/><rect x="48" y="15" width="8" height="4" fill="#e3241a"/></svg><span class="big">PRVA ŽURKA</span></span></span>' +
         '<span class="band2">u novim prostorijama</span><span class="sub">ostavi uspomenu</span></button>';
   document.body.appendChild(wrap);

@@ -2,17 +2,23 @@
 #kud-cta-wrap { display: none; width: min(100vw, 560px); margin: 0 auto; padding: 0 6vw 10vw; }
 #kud-cta-wrap.on { display: block; }
 .kud-emb { height: 9vw; max-height: 48px; background: url("embroidery-tile.svg") repeat-x left center; background-size: auto 100%; image-rendering: pixelated; }
+/* the stage's own bottom embroidery (full width, one row) sits right above this section,
+   so the section has no embroidery of its own */
 #kud-cta {
-  display: block; width: 100%; margin: 7vw 0 0; padding: 0; border: 1.2vw solid var(--cream);
+  display: block; width: 100%; margin: 7vw 0 0; padding: 0; border: min(1.2vw, 6px) solid var(--cream);
   background: var(--red); color: var(--cream); cursor: pointer; text-align: center; overflow: hidden;
   font-family: "Anton", sans-serif; line-height: 1;
+  container-type: inline-size;
   animation: kudpulse 4.5s ease-in-out infinite; will-change: transform;
 }
 /* shared punchy heading: cream „PRVA ŽURKA“ on red + black band „u novim prostorijama“ */
 .band1 { display: block; background: var(--red); padding: 4.6vw 3vw 3.6vw; }
-.line1 { display: flex; align-items: center; justify-content: center; gap: 3vw; }
-.line1 .cam { height: min(11vw, 58px); width: auto; flex: none; }
-.line1 .big { font-family: "Anton", sans-serif; font-size: min(17vw, 88px); line-height: .95; color: var(--cream); letter-spacing: .01em; white-space: nowrap; }
+.line1 { display: flex; align-items: center; justify-content: center; }
+/* camera + „PRVA ŽURKA“ sized from the button's own width (cqw) so the line always fits with side padding:
+   text ≈ 4.46 em, camera ≈ 0.86 em, gap ≈ 0.18 em → ≈ 5.5 em; 15.6cqw leaves ≥ ~7% padding each side */
+.line1 .cam { height: 10.1cqw; width: auto; flex: none; }
+.line1 { gap: 2.8cqw; }
+.line1 .big { font-family: "Anton", sans-serif; font-size: min(15.6cqw, 84px); line-height: .95; color: var(--cream); letter-spacing: .01em; white-space: nowrap; }
 .band2 {
   display: block; background: var(--black); color: var(--cream);
   font-family: "Anton", sans-serif; font-size: min(8.6vw, 44px); line-height: 1; letter-spacing: .04em;
