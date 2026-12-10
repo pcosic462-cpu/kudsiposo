@@ -1,0 +1,61 @@
+/* ---------- „Predstavi nam tvoj KUD“ ---------- */
+#kud-cta-wrap { display: none; width: min(100vw, 560px); margin: 0 auto; padding: 0 6vw 10vw; }
+#kud-cta-wrap.on { display: block; }
+.kud-emb { height: 9vw; max-height: 48px; background: url("embroidery-tile.svg") repeat-x left center; background-size: auto 100%; image-rendering: pixelated; }
+#kud-cta {
+  display: block; width: 100%; margin: 7vw 0 0; padding: 5.5vw 4vw 5vw; border: 1.2vw solid var(--red);
+  background: var(--black); color: var(--cream); cursor: pointer; text-align: center;
+  font-family: "Anton", sans-serif; font-size: min(10vw, 52px); line-height: 1.05; letter-spacing: .01em;
+}
+#kud-cta .ico { display: block; font-size: .9em; margin-bottom: 2vw; }
+#kud-cta .red { color: var(--red); }
+#kud-cta:active { transform: scale(.98); }
+
+#kud-modal { position: fixed; inset: 0; z-index: 30; background: var(--black); color: var(--cream);
+  display: none; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#kud-modal.on { display: flex; }
+#kud-modal .kud-emb { flex: none; }
+.kud-body { flex: 1; width: min(100%, 560px); margin: 0 auto; padding: 5vw 6vw 8vw; display: flex; flex-direction: column; }
+.kud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 3vw; }
+.kud-h { font-family: "Anton", sans-serif; font-size: min(11vw, 58px); line-height: 1; margin: 0; }
+.kud-h .red { color: var(--red); }
+.kud-x { flex: none; background: none; border: 0; color: var(--cream); font-family: "Anton", sans-serif; font-size: min(9vw, 44px); line-height: 1; padding: 0 1vw; cursor: pointer; }
+.kud-f { margin-top: 5vw; display: flex; flex-direction: column; gap: 4vw; }
+.kud-f label { display: block; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: min(4.6vw, 22px);
+  letter-spacing: .04em; text-transform: uppercase; color: var(--grey); margin-bottom: 1.6vw; }
+.kud-f label b { color: var(--red); }
+.kud-f input[type=text], .kud-f input[type=number] {
+  width: 100%; font: 700 min(6.2vw, 30px)/1.1 "Barlow Semi Condensed", sans-serif; color: var(--black);
+  background: var(--cream); border: 0; border-radius: 0; padding: 3.2vw 3.4vw; outline: none; -webkit-appearance: none; }
+.kud-f input:focus { box-shadow: 0 0 0 1vw var(--red); }
+.kud-row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3vw; }
+.kud-photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+.kud-pbtn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 17vw; max-height: 90px;
+  border: .9vw solid var(--cream); color: var(--cream); background: var(--black); cursor: pointer;
+  font-family: "Anton", sans-serif; font-size: min(6.4vw, 32px); line-height: 1; padding: 2vw; }
+.kud-pbtn.main { background: var(--red); border-color: var(--red); }
+.kud-pbtn input { display: none; }
+#kud-prev { display: none; margin-top: 3vw; position: relative; }
+#kud-prev.on { display: block; }
+#kud-prev img { display: block; width: 100%; max-height: 52vh; object-fit: contain; background: #000; border: .9vw solid var(--cream); }
+#kud-prev .meta { font: 500 min(3.6vw, 16px)/1.2 "Barlow Semi Condensed", sans-serif; color: var(--grey); margin-top: 1.4vw; }
+.kud-send { margin-top: 2vw; width: 100%; border: 0; background: var(--cream); color: var(--black); cursor: pointer;
+  font-family: "Anton", sans-serif; font-size: min(10vw, 50px); line-height: 1; padding: 4.4vw 0 4vw; }
+.kud-send[disabled] { opacity: .45; }
+.kud-err { display: none; background: var(--red); color: var(--cream); font: 700 min(4.6vw, 22px)/1.25 "Barlow Semi Condensed", sans-serif; padding: 3vw 3.4vw; }
+.kud-err.on { display: block; }
+.kud-busy { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 5vw; }
+.kud-busy.on { display: flex; }
+.kud-busy .big { font-family: "Anton", sans-serif; font-size: min(13vw, 64px); line-height: 1; }
+.kud-bar { width: 70%; height: 3vw; max-height: 14px; background: #2a2825; overflow: hidden; }
+.kud-bar i { display: block; height: 100%; width: 40%; background: var(--red); animation: kudbar 1s ease-in-out infinite alternate; }
+@keyframes kudbar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.kud-thanks { display: none; flex: 1; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4vw; }
+.kud-thanks.on { display: flex; }
+.kud-thanks .h1 { font-family: "Anton", sans-serif; font-size: min(24vw, 120px); line-height: .95; color: var(--cream); animation: kudslam .55s cubic-bezier(.15,.9,.3,1.25) both; }
+.kud-thanks .h2 { font-family: "Anton", sans-serif; font-size: min(10vw, 50px); line-height: 1.05; color: var(--red); animation: kudslam .55s .25s cubic-bezier(.15,.9,.3,1.25) both; word-break: break-word; }
+.kud-thanks .p { font: 600 min(5vw, 24px)/1.3 "Barlow Semi Condensed", sans-serif; color: var(--grey); }
+.kud-thanks img { width: 46vw; max-width: 240px; aspect-ratio: 1; object-fit: cover; border: 1vw solid var(--cream); transform: rotate(-3deg); }
+.kud-thanks .btns { display: flex; flex-direction: column; gap: 3vw; width: 100%; margin-top: 3vw; }
+@keyframes kudslam { 0% { opacity: 0; transform: scale(2.4); } 60% { opacity: 1; transform: scale(.94); } 100% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .kud-thanks .h1, .kud-thanks .h2 { animation: none; } .kud-bar i { animation: none; width: 100%; } }

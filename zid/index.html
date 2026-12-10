@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#11100e">
+<title>KUD si poš'o? – Zid</title>
+<style>
+@font-face { font-family: "Anton"; src: url("../assets/fonts/Anton-Regular.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../assets/fonts/BarlowSemiCondensed-Bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../assets/fonts/BarlowSemiCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; }
+:root { --red: #e3241a; --black: #11100e; --cream: #f4eddd; --grey: #a8a296; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--black); color: var(--cream); overflow: hidden; }
+body { font-family: "Barlow Semi Condensed", sans-serif; }
+.emb { height: 5.2vh; background: url("../assets/embroidery-tile.svg") repeat-x left center; background-size: auto 100%; image-rendering: pixelated; flex: none; }
+#app { display: flex; flex-direction: column; height: 100vh; }
+header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2vw; background: var(--red); padding: 1.2vh 3vw; }
+header h1 { margin: 0; font-family: "Anton", sans-serif; font-weight: 400; font-size: 6.2vh; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.stats { display: flex; gap: 2.6vw; }
+.stat { text-align: center; }
+.stat b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 7vh; line-height: 1; }
+.stat span { font-weight: 700; font-size: 2.1vh; letter-spacing: .08em; text-transform: uppercase; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; gap: 2vw; padding: 2.4vh 3vw; }
+#spot { position: relative; min-height: 0; background: #000; border: .6vh solid var(--cream); overflow: hidden; }
+#spot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .8s ease; }
+#spot img.on { opacity: 1; }
+#spot .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 2vh 2vw 1.6vh; background: linear-gradient(transparent, rgba(17,16,14,.92) 45%); }
+#spot .cap .k { font-family: "Anton", sans-serif; font-size: 7vh; line-height: 1; }
+#spot .cap .g { font-weight: 700; font-size: 3.2vh; color: var(--red); letter-spacing: .04em; text-transform: uppercase; margin-top: .6vh; }
+#spot .new { position: absolute; top: 2vh; left: 2vh; background: var(--red); color: var(--cream); font-family: "Anton", sans-serif; font-size: 3.6vh; padding: .8vh 1.4vh; display: none; }
+#spot .new.on { display: block; }
+#empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2vh; }
+#empty .a { font-family: "Anton", sans-serif; font-size: 9vh; line-height: 1; }
+#empty .b { font-weight: 700; font-size: 3.4vh; color: var(--grey); }
+#grid { min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: calc((100% - 2 * 1.2vh) / 3); gap: 1.2vh; overflow: hidden; align-content: start; }
+.tile { position: relative; background: #000; overflow: hidden; border: .35vh solid #2a2825; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .t { position: absolute; left: 0; right: 0; bottom: 0; padding: .6vh .8vh .5vh; background: rgba(17,16,14,.82); font-family: "Anton", sans-serif; font-size: 2.3vh; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile.fresh { border-color: var(--red); }
+#fs { position: fixed; right: 1.2vw; bottom: 1.2vh; z-index: 5; background: rgba(17,16,14,.7); color: var(--cream); border: 2px solid var(--cream); font-family: "Anton", sans-serif; font-size: 2.2vh; padding: .6vh 1vw; cursor: pointer; opacity: .35; }
+#fs:hover { opacity: 1; }
+#status { position: fixed; left: 1.2vw; bottom: 1.2vh; z-index: 5; font-weight: 600; font-size: 1.8vh; color: var(--grey); opacity: .6; }
+/* gate */
+#gate { position: fixed; inset: 0; z-index: 10; background: var(--black); display: none; flex-direction: column; }
+#gate.on { display: flex; }
+#gate form { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; padding: 4vw; }
+#gate h2 { margin: 0; font-family: "Anton", sans-serif; font-weight: 400; font-size: min(9vh, 12vw); line-height: 1; text-align: center; }
+#gate h2 span { color: var(--red); }
+#gate input { width: min(90vw, 560px); font: 700 min(4.4vh, 7vw) "Barlow Semi Condensed", sans-serif; padding: 1.6vh 2vh; border: 0; background: var(--cream); color: var(--black); text-align: center; }
+#gate button { font-family: "Anton", sans-serif; font-size: min(5vh, 8vw); padding: 1.4vh 5vh; border: 0; background: var(--red); color: var(--cream); cursor: pointer; }
+#gate .e { color: var(--red); font-weight: 700; font-size: min(3vh, 5vw); min-height: 1em; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="emb"></div>
+  <header>
+    <h1>PREDSTAVI NAM TVOJ KUD</h1>
+    <div class="stats">
+      <div class="stat"><b id="n-kud">0</b><span>KUD-ova</span></div>
+      <div class="stat"><b id="n-ljudi">0</b><span>ljudi</span></div>
+      <div class="stat"><b id="n-slika">0</b><span>slika</span></div>
+    </div>
+  </header>
+  <main>
+    <div id="spot">
+      <div id="empty"><div class="a">ČEKAMO PRVI KUD…</div><div class="b">Skeniraj QR kod na stolu i pošalji sliku</div></div>
+      <div class="new" id="newbadge">NOVO!</div>
+      <div class="cap" id="cap" style="display:none"><div class="k" id="cap-k"></div><div class="g" id="cap-g"></div></div>
+    </div>
+    <div id="grid"></div>
+  </main>
+  <div class="emb"></div>
+</div>
+<button id="fs" type="button">CELI EKRAN</button>
+<div id="status"></div>
+
+<div id="gate">
+  <div class="emb"></div>
+  <form id="gate-form">
+    <h2>ZID <span>KUD si poš'o?</span></h2>
+    <input id="gate-key" type="password" autocomplete="current-password" placeholder="Ključ za zid" autofocus>
+    <button type="submit">OTVORI</button>
+    <div class="e" id="gate-e"></div>
+  </form>
+  <div class="emb"></div>
+</div>
+
+<script src="../assets/kud-config.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API = (window.KUD_API || "").trim();
+  var REFRESH_MS = 10000, SLIDE_MS = 6000, NEW_HOLD_MS = 12000;
+  var LS = "kudsiposo-zid-key";
+  var key = null;
+  // key from URL fragment (#k=...) is never sent to the web server; it is moved to localStorage and removed from the address bar
+  var m = /(?:^|[#&])k=([^&]+)/.exec(location.hash || "");
+  if (m) { key = decodeURIComponent(m[1]); try { localStorage.setItem(LS, key); } catch (e) {} history.replaceState(null, "", location.pathname); }
+  if (!key) { try { key = localStorage.getItem(LS); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var entries = [], photos = {}, queue = [], loading = 0, slideIdx = -1, slideTimer = null, holdUntil = 0, firstLoad = true;
+
+  function post(body) {
+    body.key = key;
+    return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+  }
+  function gate(msg) { $("gate").classList.add("on"); $("gate-e").textContent = msg || ""; setTimeout(function () { $("gate-key").focus(); }, 50); }
+  $("gate-form").addEventListener("submit", function (e) {
+    e.preventDefault(); key = $("gate-key").value.trim(); if (!key) return;
+    $("gate-e").textContent = "Proveravam…";
+    post({ action: "list" }).then(function (j) {
+      if (!j.ok) { gate("Pogrešan ključ."); return; }
+      try { localStorage.setItem(LS, key); } catch (e) {}
+      $("gate").classList.remove("on"); apply(j); loop();
+    }).catch(function () { gate("Nema veze sa serverom. Pokušaj ponovo."); });
+  });
+
+  function status(t) { $("status").textContent = t; }
+
+  function apply(j) {
+    $("n-kud").textContent = j.count_kud; $("n-ljudi").textContent = j.count_people; $("n-slika").textContent = j.count_photos;
+    var known = {}; entries.forEach(function (e) { known[e.id] = 1; });
+    var list = j.entries.slice().sort(function (a, b) { return b.t - a.t; });      // newest first
+    var fresh = list.filter(function (e) { return !known[e.id]; });
+    var ids = {}; list.forEach(function (e) { ids[e.id] = 1; });
+    Object.keys(photos).forEach(function (id) { if (!ids[id]) { URL.revokeObjectURL(photos[id]); delete photos[id]; } });  // deleted entries
+    entries = list;
+    fresh.slice().reverse().forEach(function (e) { queue.unshift(e.id); });
+    if (!firstLoad && fresh.length) { e0 = fresh[0]; pendingSpot = e0.id; }
+    firstLoad = false;
+    pump(); renderGrid();
+    if (!entries.length) { $("empty").style.display = ""; $("cap").style.display = "none"; }
+    status("Osveženo " + new Date().toLocaleTimeString("sr-Latn", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+  }
+  var e0 = null, pendingSpot = null;
+
+  function pump() {
+    while (loading < 3 && queue.length) {
+      var id = queue.shift();
+      if (photos[id]) continue;
+      loading++;
+      (function (id) {
+        post({ action: "photo", id: id }).then(function (j) {
+          if (!j.ok || !j.data) return;
+          var bin = atob(j.data), u8 = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+          photos[id] = URL.createObjectURL(new Blob([u8], { type: "image/jpeg" }));
+          renderGrid();
+          if (pendingSpot === id) { pendingSpot = null; showSpot(id, true); }
+          else if (slideIdx < 0) nextSlide();
+        }).catch(function () { queue.push(id); }).then(function () { loading--; setTimeout(pump, 50); });
+      })(id);
+    }
+  }
+
+  function byId(id) { for (var i = 0; i < entries.length; i++) if (entries[i].id === id) return entries[i]; return null; }
+  function label(e) { return e.kud + (e.grad ? " · " + e.grad : ""); }
+
+  function renderGrid() {
+    var g = $("grid"), shown = entries.filter(function (e) { return photos[e.id]; }).slice(0, 9);
+    var html = "";
+    shown.forEach(function (e, i) {
+      html += '<div class="tile' + (Date.now() - e.t < 120000 ? " fresh" : "") + '"><img src="' + photos[e.id] + '" alt=""><div class="t"></div></div>';
+    });
+    g.innerHTML = html;
+    var ts = g.querySelectorAll(".t"); shown.forEach(function (e, i) { ts[i].textContent = label(e); });
+  }
+
+  function showSpot(id, isNew) {
+    var e = byId(id); if (!e || !photos[id]) return;
+    var spot = $("spot"), old = spot.querySelectorAll("img");
+    var img = document.createElement("img"); img.alt = ""; img.src = photos[id];
+    spot.insertBefore(img, $("newbadge"));
+    requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.add("on"); }); });
+    setTimeout(function () { old.forEach(function (o) { o.remove(); }); }, 900);
+    $("empty").style.display = "none"; $("cap").style.display = "";
+    $("cap-k").textContent = e.kud; $("cap-g").textContent = (e.grad || "") + (e.ljudi ? (e.grad ? " · " : "") + e.ljudi + " ljudi" : "");
+    $("newbadge").classList.toggle("on", !!isNew);
+    if (isNew) holdUntil = Date.now() + NEW_HOLD_MS;
+    slideIdx = Math.max(0, entries.indexOf(e));
+  }
+  function nextSlide() {
+    var avail = entries.filter(function (e) { return photos[e.id]; });
+    if (!avail.length) return;
+    if (Date.now() < holdUntil) return;
+    var cur = slideIdx < 0 ? -1 : avail.indexOf(entries[slideIdx]);
+    showSpot(avail[(cur + 1) % avail.length].id, false);
+  }
+
+  var refreshing = false;
+  function refresh() {
+    if (refreshing) return; refreshing = true;
+    post({ action: "list" }).then(function (j) {
+      if (!j.ok) { if (j.error === "forbidden") { try { localStorage.removeItem(LS); } catch (e) {} gate("Ključ više ne važi."); } return; }
+      apply(j);
+    }).catch(function () { status("Nema veze – pokušavam ponovo…"); }).then(function () { refreshing = false; });
+  }
+  var started = false;
+  function loop() {
+    if (started) return; started = true;
+    setInterval(refresh, REFRESH_MS);
+    slideTimer = setInterval(nextSlide, SLIDE_MS);
+  }
+
+  function fs() {
+    var d = document, el = d.documentElement;
+    if (!(d.fullscreenElement || d.webkitFullscreenElement)) (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el);
+    else (d.exitFullscreen || d.webkitExitFullscreen || function () {}).call(d);
+  }
+  $("fs").addEventListener("click", fs);
+  document.addEventListener("keydown", function (e) { if (e.key === "f" || e.key === "F") fs(); });
+
+  if (!API) { gate("Backend još nije podešen."); return; }
+  if (!key) { gate(""); return; }
+  post({ action: "list" }).then(function (j) {
+    if (!j.ok) { try { localStorage.removeItem(LS); } catch (e) {} gate("Unesi ključ za zid."); return; }
+    apply(j); loop();
+  }).catch(function () { gate("Nema veze sa serverom."); });
+})();
+</script>
+</body>
+</html>

@@ -46,12 +46,12 @@
   --line: #4e4a44;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; background: var(--black); overflow: hidden; }
-body { display: flex; align-items: center; justify-content: center; }
+html, body { margin: 0; background: var(--black); overflow-x: hidden; }
+body { min-height: 100%; }
 
 /* ---------- stage: same 1080x1920 canvas as the story cenovnik ---------- */
 #stage {
-  position: relative;
+  position: relative; margin: 0 auto;
   height: 100vh;
   height: 100dvh;
   width: min(100vw, calc(100dvh * 1080 / 1760));
@@ -210,6 +210,7 @@ body { display: flex; align-items: center; justify-content: center; }
 }
 #intro.gone, #wipe.gone { display: none; }
 </style>
+<link rel="stylesheet" href="assets/kud-form.css">
 </head>
 <body>
 
@@ -411,5 +412,7 @@ body { display: flex; align-items: center; justify-content: center; }
   Promise.race([fontsReady, new Promise(function (r) { setTimeout(r, 1500); })]).then(function () { fitHighlights(); start(); });
 })();
 </script>
+<script src="assets/kud-config.js"></script>
+<script src="assets/kud-form.js" defer></script>
 </body>
 </html>
