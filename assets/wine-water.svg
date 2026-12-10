@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1000">
+<defs><clipPath id="winebody"><polygon points="144.2,30 219.8,30 219.8,200 308,400 308,960 56,960 56,400 144.2,200"/></clipPath>
+<polygon points="144.2,30 219.8,30 219.8,200 308,400 308,960 56,960 56,400 144.2,200" fill="#96b08a"/>
+<rect x="56" y="400" width="252" height="560" fill="#ecd680" clip-path="url(#winebody)"/>
+<polygon points="144.2,30 219.8,30 219.8,200 308,400 308,960 56,960 56,400 144.2,200" fill="none" stroke="#f4eddd" stroke-width="11" stroke-linejoin="round"/>
+<rect x="133.2" y="30" width="97.6" height="90" fill="#e3241a" stroke="#f4eddd" stroke-width="11"/>
+<rect x="91.28" y="580" width="181.44" height="220" fill="#f4eddd"/>
+<clipPath id="waterbody"><polygon points="469,160 567,160 567,240 630,360 630,960 406,960 406,360 469,240"/></clipPath></defs>
+<polygon points="469,160 567,160 567,240 630,360 630,960 406,960 406,360 469,240" fill="#282623"/>
+<rect x="406" y="420" width="224" height="540" fill="#cedee4" clip-path="url(#waterbody)"/>
+<polygon points="469,160 567,160 567,240 630,360 630,960 406,960 406,360 469,240" fill="none" stroke="#f4eddd" stroke-width="11" stroke-linejoin="round"/>
+<rect x="454.3" y="100" width="127.4" height="71" rx="10" fill="#e3241a" stroke="#f4eddd" stroke-width="11"/>
+<rect x="406" y="580" width="224" height="180" fill="#f4eddd"/>
+</svg>
