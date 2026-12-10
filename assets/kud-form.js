@@ -1,4 +1,4 @@
-/* „Predstavi nam tvoj KUD“ – upload form (guests can only upload; they never see other photos). */
+/* „Prva žurka u novim prostorijama“ – upload form (guests can only upload; they never see other photos). */
 (function () {
   "use strict";
   var API = (window.KUD_API || "").trim();
@@ -9,7 +9,8 @@
   wrap.id = "kud-cta-wrap";
   wrap.innerHTML =
     '<div class="kud-emb" aria-hidden="true"></div>' +
-    '<button type="button" id="kud-cta"><span class="ico" aria-hidden="true">📸</span>PREDSTAVI NAM<br><span class="red">TVOJ KUD</span></button>';
+    '<button type="button" id="kud-cta"><span class="band1"><span class="line1"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M22 4h20l4 7h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4h12z" fill="#f4eddd"/><circle cx="32" cy="29" r="13" fill="#e3241a"/><circle cx="32" cy="29" r="9" fill="#11100e"/><circle cx="28.5" cy="25.5" r="3" fill="#f4eddd"/><rect x="48" y="15" width="8" height="4" fill="#e3241a"/></svg><span class="big">PRVA ŽURKA</span></span></span>' +
+        '<span class="band2">u novim prostorijama</span><span class="sub">ostavi uspomenu</span></button>';
   document.body.appendChild(wrap);
 
   var modal = document.createElement("div");
@@ -17,7 +18,8 @@
   modal.innerHTML =
     '<div class="kud-emb" aria-hidden="true"></div>' +
     '<div class="kud-body">' +
-      '<div class="kud-top"><h2 class="kud-h">PREDSTAVI NAM<br><span class="red">TVOJ KUD</span></h2>' +
+      '<div class="kud-top"><h2 class="kud-h"><span class="band1"><span class="line1"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M22 4h20l4 7h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4h12z" fill="#f4eddd"/><circle cx="32" cy="29" r="13" fill="#e3241a"/><circle cx="32" cy="29" r="9" fill="#11100e"/><circle cx="28.5" cy="25.5" r="3" fill="#f4eddd"/><rect x="48" y="15" width="8" height="4" fill="#e3241a"/></svg><span class="big">PRVA ŽURKA</span></span></span>' +
+        '<span class="band2">u novim prostorijama</span><span class="sub">ostavi uspomenu</span></h2>' +
       '<button type="button" class="kud-x" aria-label="Zatvori">✕</button></div>' +
       '<form class="kud-f" id="kud-form" novalidate autocomplete="off">' +
         '<div><label for="kud-name">Ime KUD-a <b>*</b></label>' +

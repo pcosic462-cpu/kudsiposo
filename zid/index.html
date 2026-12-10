@@ -17,11 +17,18 @@ html, body { margin: 0; height: 100%; background: var(--black); color: var(--cre
 body { font-family: "Barlow Semi Condensed", sans-serif; }
 .emb { height: 5.2vh; background: url("../assets/embroidery-tile.svg") repeat-x left center; background-size: auto 100%; image-rendering: pixelated; flex: none; }
 #app { display: flex; flex-direction: column; height: 100vh; }
-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2vw; background: var(--red); padding: 1.2vh 3vw; }
-header h1 { margin: 0; font-family: "Anton", sans-serif; font-weight: 400; font-size: 6.2vh; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+header { flex: none; display: flex; align-items: stretch; justify-content: space-between; gap: 2vw; background: var(--black); padding: 0 0 0 0; }
+header h1 { margin: 0; display: flex; align-items: stretch; font-family: "Anton", sans-serif; font-weight: 400; line-height: 1; }
+header h1 .h-red { display: flex; align-items: center; background: var(--red); padding: 1.2vh 2.6vw 1.2vh 3vw; border-right: .5vh solid var(--cream); }
+header h1 .line1 { display: flex; align-items: center; gap: 1.6vw; }
+header h1 .cam { height: 8vh; width: auto; }
+header h1 .big { font-size: 10.5vh; line-height: .95; color: var(--cream); letter-spacing: .01em; white-space: nowrap; }
+header h1 .h-black { display: flex; align-items: center; background: var(--black); color: var(--cream); padding: 1.2vh 2.4vw;
+  font-size: 5.4vh; letter-spacing: .05em; white-space: nowrap; }
+.stats { padding: 1vh 3vw 1vh 0; align-items: center; gap: 2vw; flex: none; margin-left: auto; }
 .stats { display: flex; gap: 2.6vw; }
 .stat { text-align: center; }
-.stat b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 7vh; line-height: 1; }
+.stat b { display: block; font-family: "Anton", sans-serif; font-weight: 400; font-size: 6.2vh; line-height: 1; }
 .stat span { font-weight: 700; font-size: 2.1vh; letter-spacing: .08em; text-transform: uppercase; }
 main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; gap: 2vw; padding: 2.4vh 3vw; }
 #spot { position: relative; min-height: 0; background: #000; border: .6vh solid var(--cream); overflow: hidden; }
@@ -58,7 +65,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
 <div id="app">
   <div class="emb"></div>
   <header>
-    <h1>PREDSTAVI NAM TVOJ KUD</h1>
+    <h1><span class="h-red"><span class="line1"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M22 4h20l4 7h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4h12z" fill="#f4eddd"/><circle cx="32" cy="29" r="13" fill="#e3241a"/><circle cx="32" cy="29" r="9" fill="#11100e"/><circle cx="28.5" cy="25.5" r="3" fill="#f4eddd"/><rect x="48" y="15" width="8" height="4" fill="#e3241a"/></svg><span class="big">PRVA ŽURKA</span></span></span><span class="h-black">u novim prostorijama</span></h1>
     <div class="stats">
       <div class="stat"><b id="n-kud">0</b><span>KUD-ova</span></div>
       <div class="stat"><b id="n-ljudi">0</b><span>ljudi</span></div>

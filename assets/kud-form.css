@@ -1,14 +1,32 @@
-/* ---------- „Predstavi nam tvoj KUD“ ---------- */
+/* ---------- „Prva žurka u novim prostorijama“ ---------- */
 #kud-cta-wrap { display: none; width: min(100vw, 560px); margin: 0 auto; padding: 0 6vw 10vw; }
 #kud-cta-wrap.on { display: block; }
 .kud-emb { height: 9vw; max-height: 48px; background: url("embroidery-tile.svg") repeat-x left center; background-size: auto 100%; image-rendering: pixelated; }
 #kud-cta {
-  display: block; width: 100%; margin: 7vw 0 0; padding: 5.5vw 4vw 5vw; border: 1.2vw solid var(--red);
-  background: var(--black); color: var(--cream); cursor: pointer; text-align: center;
-  font-family: "Anton", sans-serif; font-size: min(10vw, 52px); line-height: 1.05; letter-spacing: .01em;
+  display: block; width: 100%; margin: 7vw 0 0; padding: 0; border: 1.2vw solid var(--cream);
+  background: var(--red); color: var(--cream); cursor: pointer; text-align: center; overflow: hidden;
+  font-family: "Anton", sans-serif; line-height: 1;
+  animation: kudpulse 4.5s ease-in-out infinite; will-change: transform;
 }
-#kud-cta .ico { display: block; font-size: .9em; margin-bottom: 2vw; }
-#kud-cta .red { color: var(--red); }
+/* shared punchy heading: cream „PRVA ŽURKA“ on red + black band „u novim prostorijama“ */
+.band1 { display: block; background: var(--red); padding: 4.6vw 3vw 3.6vw; }
+.line1 { display: flex; align-items: center; justify-content: center; gap: 3vw; }
+.line1 .cam { height: min(11vw, 58px); width: auto; flex: none; }
+.line1 .big { font-family: "Anton", sans-serif; font-size: min(17vw, 88px); line-height: .95; color: var(--cream); letter-spacing: .01em; white-space: nowrap; }
+.band2 {
+  display: block; background: var(--black); color: var(--cream);
+  font-family: "Anton", sans-serif; font-size: min(8.6vw, 44px); line-height: 1; letter-spacing: .04em;
+  padding: 2.6vw 3vw 2.4vw; white-space: nowrap; border-top: .8vw solid var(--cream);
+}
+.kud-sub, #kud-cta .sub, .kud-h .sub { display: block; background: var(--black); padding: 1.6vw 3vw 2.2vw;
+  font-family: "Barlow Semi Condensed", sans-serif; font-weight: 600;
+  font-size: min(4.4vw, 22px); letter-spacing: .16em; text-transform: uppercase; color: #cfc6b2; }
+@keyframes kudpulse {
+  0%, 72%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(227,36,26,0); }
+  80% { transform: scale(1.025); box-shadow: 0 0 0 1.4vw rgba(227,36,26,.55), 0 0 7vw 1vw rgba(227,36,26,.45); }
+  86% { transform: scale(.995); box-shadow: 0 0 0 .6vw rgba(227,36,26,.35); }
+  92% { transform: scale(1.012); box-shadow: 0 0 0 1vw rgba(227,36,26,.45), 0 0 5vw 1vw rgba(227,36,26,.3); }
+}
 #kud-cta:active { transform: scale(.98); }
 
 #kud-modal { position: fixed; inset: 0; z-index: 30; background: var(--black); color: var(--cream);
@@ -17,8 +35,14 @@
 #kud-modal .kud-emb { flex: none; }
 .kud-body { flex: 1; width: min(100%, 560px); margin: 0 auto; padding: 5vw 6vw 8vw; display: flex; flex-direction: column; }
 .kud-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 3vw; }
-.kud-h { font-family: "Anton", sans-serif; font-size: min(11vw, 58px); line-height: 1; margin: 0; }
-.kud-h .red { color: var(--red); }
+.kud-h { margin: 0; flex: 1; min-width: 0; border: 1vw solid var(--cream); line-height: 1; overflow: hidden; }
+#kud-modal .kud-top { display: flex; flex-direction: column; gap: 1.2vw; }
+#kud-modal .kud-x { align-self: flex-end; font-size: min(7vw, 36px); line-height: .8; padding: 0 .5vw; }
+.kud-h .band1 { padding: 3.6vw 2.4vw 2.8vw; }
+.kud-h .line1 .cam { height: min(9vw, 46px); }
+.kud-h .line1 .big { font-size: min(13.5vw, 70px); }
+.kud-h .band2 { font-size: min(6.8vw, 35px); padding: 2.2vw 2vw 2vw; border-top-width: .6vw; }
+.kud-h .sub { padding: 1.4vw 2vw 1.8vw; font-size: min(3.8vw, 19px); }
 .kud-x { flex: none; background: none; border: 0; color: var(--cream); font-family: "Anton", sans-serif; font-size: min(9vw, 44px); line-height: 1; padding: 0 1vw; cursor: pointer; }
 .kud-f { margin-top: 5vw; display: flex; flex-direction: column; gap: 4vw; }
 .kud-f label { display: block; font-family: "Barlow Semi Condensed", sans-serif; font-weight: 700; font-size: min(4.6vw, 22px);
@@ -58,4 +82,4 @@
 .kud-thanks img { width: 46vw; max-width: 240px; aspect-ratio: 1; object-fit: cover; border: 1vw solid var(--cream); transform: rotate(-3deg); }
 .kud-thanks .btns { display: flex; flex-direction: column; gap: 3vw; width: 100%; margin-top: 3vw; }
 @keyframes kudslam { 0% { opacity: 0; transform: scale(2.4); } 60% { opacity: 1; transform: scale(.94); } 100% { opacity: 1; transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) { .kud-thanks .h1, .kud-thanks .h2 { animation: none; } .kud-bar i { animation: none; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { #kud-cta { animation: none; } .kud-thanks .h1, .kud-thanks .h2 { animation: none; } .kud-bar i { animation: none; width: 100%; } }
