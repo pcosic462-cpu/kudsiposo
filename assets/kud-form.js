@@ -30,8 +30,7 @@
         '</div>' +
         '<div><label>Slika <b>*</b></label>' +
           '<div class="kud-photo-btns">' +
-            '<label class="kud-pbtn main">SLIKAJ<input type="file" id="kud-cam" accept="image/*" capture="environment"></label>' +
-            '<label class="kud-pbtn">IZ GALERIJE<input type="file" id="kud-file" accept="image/*"></label>' +
+            '<label class="kud-pbtn main"><svg class="kud-cam-ic" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M22 4h20l4 7h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4h12z" fill="#f4eddd"/><circle cx="32" cy="29" r="13" fill="#e3241a"/><circle cx="32" cy="29" r="9" fill="#11100e"/><circle cx="28.5" cy="25.5" r="3" fill="#f4eddd"/><rect x="48" y="15" width="8" height="4" fill="#e3241a"/></svg>SLIKAJ<input type="file" id="kud-cam" accept="image/*" capture="environment"></label>' +
           '</div>' +
           '<div id="kud-prev"><img alt="Pregled slike"><div class="meta"></div></div></div>' +
         '<div class="kud-err" id="kud-err"></div>' +
@@ -86,7 +85,7 @@
 
   function resetPhoto() {
     photoB64 = null; if (photoURL) URL.revokeObjectURL(photoURL); photoURL = null;
-    prev.classList.remove("on"); $("kud-cam").value = ""; $("kud-file").value = "";
+    prev.classList.remove("on"); $("kud-cam").value = "";
   }
 
   // ---- client-side compression: long edge 1600 px, JPEG ~0.82 ----
@@ -134,7 +133,6 @@
       .then(function () { send.disabled = false; send.textContent = "POŠALJI"; });
   }
   $("kud-cam").addEventListener("change", onPick);
-  $("kud-file").addEventListener("change", onPick);
 
   function post(body, tries) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
@@ -146,7 +144,7 @@
     e.preventDefault();
     var kud = $("kud-name").value.trim();
     if (!kud) { setErr("Upiši ime KUD-a."); $("kud-name").focus(); return; }
-    if (!photoB64) { setErr("Dodaj sliku – slikaj ili izaberi iz galerije."); return; }
+    if (!photoB64) { setErr("Dodaj sliku – pritisni SLIKAJ."); return; }
     setErr("");
     form.style.display = "none"; busy.classList.add("on");
     post({ action: "upload", kud: kud, grad: $("kud-grad").value.trim(), ljudi: $("kud-ljudi").value, photo: photoB64 }, 3)

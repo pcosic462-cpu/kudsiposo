@@ -59,12 +59,16 @@
   background: var(--cream); border: 0; border-radius: 0; padding: 3.2vw 3.4vw; outline: none; -webkit-appearance: none; }
 .kud-f input:focus { box-shadow: 0 0 0 1vw var(--red); }
 .kud-row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3vw; }
-.kud-photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+.kud-photo-btns { display: grid; grid-template-columns: 1fr; gap: 3vw; }
 .kud-pbtn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 17vw; max-height: 90px;
   border: .9vw solid var(--cream); color: var(--cream); background: var(--black); cursor: pointer;
   font-family: "Anton", sans-serif; font-size: min(6.4vw, 32px); line-height: 1; padding: 2vw; }
 .kud-pbtn.main { background: var(--red); border-color: var(--red); }
 .kud-pbtn input { display: none; }
+/* single camera button: full width, bold, camera icon */
+.kud-photo-btns .kud-pbtn.main { width: 100%; min-height: 19vw; max-height: 104px; padding: 3vw 4vw; gap: 3.2vw;
+  font-size: min(8.6vw, 44px); letter-spacing: .02em; }
+.kud-cam-ic { height: .82em; width: auto; flex: none; }
 #kud-prev { display: none; margin-top: 3vw; position: relative; }
 #kud-prev.on { display: block; }
 #kud-prev img { display: block; width: 100%; max-height: 52vh; object-fit: contain; background: #000; border: .9vw solid var(--cream); }
