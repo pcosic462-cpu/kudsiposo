@@ -68,7 +68,6 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
     <h1><span class="h-red"><span class="line1"><svg class="cam" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M22 4h20l4 7h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4h12z" fill="#f4eddd"/><circle cx="32" cy="29" r="13" fill="#e3241a"/><circle cx="32" cy="29" r="9" fill="#11100e"/><circle cx="28.5" cy="25.5" r="3" fill="#f4eddd"/><rect x="48" y="15" width="8" height="4" fill="#e3241a"/></svg><span class="big">PRVA ŽURKA</span></span></span><span class="h-black">u novim prostorijama</span></h1>
     <div class="stats">
       <div class="stat"><b id="n-kud">0</b><span>KUD-ova</span></div>
-      <div class="stat"><b id="n-ljudi">0</b><span>ljudi</span></div>
       <div class="stat"><b id="n-slika">0</b><span>slika</span></div>
     </div>
   </header>
@@ -131,7 +130,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
   function status(t) { $("status").textContent = t; }
 
   function apply(j) {
-    $("n-kud").textContent = j.count_kud; $("n-ljudi").textContent = j.count_people; $("n-slika").textContent = j.count_photos;
+    $("n-kud").textContent = j.count_kud; $("n-slika").textContent = j.count_photos;
     var known = {}; entries.forEach(function (e) { known[e.id] = 1; });
     var list = j.entries.slice().sort(function (a, b) { return b.t - a.t; });      // newest first
     var fresh = list.filter(function (e) { return !known[e.id]; });
@@ -187,7 +186,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
     requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.add("on"); }); });
     setTimeout(function () { old.forEach(function (o) { o.remove(); }); }, 900);
     $("empty").style.display = "none"; $("cap").style.display = "";
-    $("cap-k").textContent = e.kud; $("cap-g").textContent = (e.grad || "") + (e.ljudi ? (e.grad ? " · " : "") + e.ljudi + " ljudi" : "");
+    $("cap-k").textContent = e.kud; $("cap-g").textContent = e.grad || "";
     $("newbadge").classList.toggle("on", !!isNew);
     if (isNew) holdUntil = Date.now() + NEW_HOLD_MS;
     slideIdx = Math.max(0, entries.indexOf(e));

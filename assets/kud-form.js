@@ -24,10 +24,7 @@
         '<div><label for="kud-name">Ime KUD-a <b>*</b></label>' +
           '<input type="text" id="kud-name" list="kud-names" maxlength="60" placeholder="npr. KUD Vidovdan" autocapitalize="words" enterkeyhint="next" required>' +
           '<datalist id="kud-names"></datalist></div>' +
-        '<div class="kud-row2">' +
-          '<div><label for="kud-grad">Grad</label><input type="text" id="kud-grad" maxlength="40" placeholder="npr. Beč" autocapitalize="words" enterkeyhint="next"></div>' +
-          '<div><label for="kud-ljudi">Broj ljudi</label><input type="number" id="kud-ljudi" inputmode="numeric" min="1" max="500" placeholder="0"></div>' +
-        '</div>' +
+        '<div><label for="kud-grad">Grad</label><input type="text" id="kud-grad" maxlength="40" placeholder="npr. Beč" autocapitalize="words" enterkeyhint="next"></div>' +
         '<div><label>Slika <b>*</b></label>' +
           '<div class="kud-photo-btns">' +
             '<label class="kud-pbtn main"><svg class="kud-cam-ic" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M22 4h20l4 7h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4h12z" fill="#f4eddd"/><circle cx="32" cy="29" r="13" fill="#e3241a"/><circle cx="32" cy="29" r="9" fill="#11100e"/><circle cx="28.5" cy="25.5" r="3" fill="#f4eddd"/><rect x="48" y="15" width="8" height="4" fill="#e3241a"/></svg>SLIKAJ<input type="file" id="kud-cam" accept="image/*" capture="environment"></label>' +
@@ -147,7 +144,7 @@
     if (!photoB64) { setErr("Dodaj sliku – pritisni SLIKAJ."); return; }
     setErr("");
     form.style.display = "none"; busy.classList.add("on");
-    post({ action: "upload", kud: kud, grad: $("kud-grad").value.trim(), ljudi: $("kud-ljudi").value, photo: photoB64 }, 3)
+    post({ action: "upload", kud: kud, grad: $("kud-grad").value.trim(), photo: photoB64 }, 3)
       .then(function (j) {
         if (!j || !j.ok) throw new Error((j && j.error) || "fail");
         busy.classList.remove("on");

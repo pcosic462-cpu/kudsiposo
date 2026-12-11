@@ -58,7 +58,6 @@
   width: 100%; font: 700 min(6.2vw, 30px)/1.1 "Barlow Semi Condensed", sans-serif; color: var(--black);
   background: var(--cream); border: 0; border-radius: 0; padding: 3.2vw 3.4vw; outline: none; -webkit-appearance: none; }
 .kud-f input:focus { box-shadow: 0 0 0 1vw var(--red); }
-.kud-row2 { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3vw; }
 .kud-photo-btns { display: grid; grid-template-columns: 1fr; gap: 3vw; }
 .kud-pbtn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 17vw; max-height: 90px;
   border: .9vw solid var(--cream); color: var(--cream); background: var(--black); cursor: pointer;
