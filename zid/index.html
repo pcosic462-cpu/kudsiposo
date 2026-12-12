@@ -2,7 +2,7 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#11100e">
@@ -59,6 +59,48 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
 #gate input { width: min(90vw, 560px); font: 700 min(4.4vh, 7vw) "Barlow Semi Condensed", sans-serif; padding: 1.6vh 2vh; border: 0; background: var(--cream); color: var(--black); text-align: center; }
 #gate button { font-family: "Anton", sans-serif; font-size: min(5vh, 8vw); padding: 1.4vh 5vh; border: 0; background: var(--red); color: var(--cream); cursor: pointer; }
 #gate .e { color: var(--red); font-weight: 700; font-size: min(3vh, 5vw); min-height: 1em; }
+/* lightbox (telefon) */
+#lb { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.96); display: none; align-items: center; justify-content: center; }
+#lb.on { display: flex; }
+#lb img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+#lb .lb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, rgba(17,16,14,.92) 50%); text-align: center; pointer-events: none; }
+#lb .lb-cap .k { font-family: "Anton", sans-serif; font-size: 28px; line-height: 1; }
+#lb .lb-cap .g { font-weight: 700; font-size: 16px; color: var(--red); letter-spacing: .04em; text-transform: uppercase; margin-top: 4px; }
+#lb-x { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 10px; z-index: 2; width: 52px; height: 52px; border: 2px solid var(--cream); background: var(--red); color: var(--cream); font-family: "Anton", sans-serif; font-size: 28px; line-height: 1; cursor: pointer; }
+#lb-prev, #lb-next { position: absolute; top: 50%; margin-top: -26px; z-index: 2; width: 48px; height: 52px; border: 2px solid var(--cream); background: rgba(17,16,14,.6); color: var(--cream); font-family: "Anton", sans-serif; font-size: 26px; cursor: pointer; }
+#lb-prev { left: 6px; } #lb-next { right: 6px; }
+#prog { display: none; }
+
+/* ===== Telefon / uzak ekran: skrolabilan zid, 2 kolone ===== */
+@media (max-width: 900px) {
+  html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #app { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .emb { height: 26px; }
+  header { flex-direction: column; align-items: stretch; gap: 0; }
+  header h1 { flex-wrap: wrap; }
+  header h1 .h-red { flex: 1 1 100%; justify-content: center; padding: 8px 12px; border-right: 0; }
+  header h1 .line1 { gap: 12px; }
+  header h1 .cam { height: 40px; }
+  header h1 .big { font-size: clamp(40px, 13vw, 72px); }
+  header h1 .h-black { flex: 1 1 100%; justify-content: center; padding: 6px 12px 8px; font-size: clamp(20px, 6.4vw, 34px); border-bottom: 3px solid var(--cream); }
+  .stats { margin-left: 0; justify-content: center; gap: 48px; padding: 8px 12px 4px; }
+  .stat b { font-size: 44px; }
+  .stat span { font-size: 15px; }
+  main { display: block; padding: 10px 10px 16px; }
+  #spot { display: none; }
+  #grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 8px; overflow: visible; }
+  .tile { aspect-ratio: 3 / 4; border-width: 2px; cursor: pointer; }
+  .tile .t { padding: 6px 7px 5px; font-size: 15px; }
+  #prog { display: block; text-align: center; font-weight: 700; font-size: 15px; color: var(--grey); padding: 4px 10px 10px; letter-spacing: .04em; }
+  #fs { display: none; }
+  #status { position: static; text-align: center; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); font-size: 13px; }
+  #gate form { gap: 22px; padding: 16px; }
+  #gate input { font-size: 22px; padding: 14px 16px; }
+  #gate button { font-size: 34px; padding: 12px 48px; min-height: 60px; }
+}
+@media (max-width: 300px) {
+  #grid { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -82,7 +124,16 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
   <div class="emb"></div>
 </div>
 <button id="fs" type="button">CELI EKRAN</button>
+<div id="prog"></div>
 <div id="status"></div>
+
+<div id="lb" aria-hidden="true">
+  <button id="lb-x" type="button" aria-label="Zatvori">✕</button>
+  <button id="lb-prev" type="button" aria-label="Prethodna">‹</button>
+  <img id="lb-img" alt="">
+  <button id="lb-next" type="button" aria-label="Sledeća">›</button>
+  <div class="lb-cap"><div class="k" id="lb-k"></div><div class="g" id="lb-g"></div></div>
+</div>
 
 <div id="gate">
   <div class="emb"></div>
@@ -109,7 +160,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
   if (!key) { try { key = localStorage.getItem(LS); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
-  var entries = [], photos = {}, queue = [], loading = 0, slideIdx = -1, slideTimer = null, holdUntil = 0, firstLoad = true;
+  var entries = [], photos = {}, thumbs = {}, queue = [], loading = 0, slideIdx = -1, slideTimer = null, holdUntil = 0, firstLoad = true;
 
   function post(body) {
     body.key = key;
@@ -135,7 +186,7 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
     var list = j.entries.slice().sort(function (a, b) { return b.t - a.t; });      // newest first
     var fresh = list.filter(function (e) { return !known[e.id]; });
     var ids = {}; list.forEach(function (e) { ids[e.id] = 1; });
-    Object.keys(photos).forEach(function (id) { if (!ids[id]) { URL.revokeObjectURL(photos[id]); delete photos[id]; } });  // deleted entries
+    Object.keys(photos).forEach(function (id) { if (!ids[id]) { URL.revokeObjectURL(photos[id]); delete photos[id]; if (thumbs[id] && thumbs[id] !== photos[id]) URL.revokeObjectURL(thumbs[id]); delete thumbs[id]; } });  // deleted entries
     entries = list;
     fresh.slice().reverse().forEach(function (e) { queue.unshift(e.id); });
     if (!firstLoad && fresh.length) { e0 = fresh[0]; pendingSpot = e0.id; }
@@ -144,10 +195,39 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
     if (!entries.length) { $("empty").style.display = ""; $("cap").style.display = "none"; }
     status("Osveženo " + new Date().toLocaleTimeString("sr-Latn", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
   }
-  var e0 = null, pendingSpot = null;
+  var e0 = null, pendingSpot = null, retries = {};
+
+  var mqMobile = window.matchMedia("(max-width: 900px)");
+  function isMobile() { return mqMobile.matches; }
+  // small thumbnails for the phone grid -> far less memory than decoding 70+ full 1200x1600 photos
+  function makeThumb(blob, id) {
+    if (thumbs[id]) return;
+    function fallback() { thumbs[id] = photos[id]; renderGrid(); }
+    if (window.createImageBitmap) {
+      createImageBitmap(blob).then(function (bmp) {
+        var sc = Math.min(1, 600 / Math.max(bmp.width, bmp.height));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(bmp.width * sc)); c.height = Math.max(1, Math.round(bmp.height * sc));
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        if (bmp.close) bmp.close();
+        c.toBlob(function (tb) { if (tb) { thumbs[id] = URL.createObjectURL(tb); renderGrid(); } else fallback(); }, "image/jpeg", 0.8);
+      }).catch(fallback);
+    } else fallback();
+  }
+  function progress() {
+    if (!isMobile()) return;
+    var n = entries.filter(function (e) { return photos[e.id]; }).length;
+    $("prog").textContent = n < entries.length ? "Učitavam slike: " + n + " / " + entries.length : (entries.length ? "Sve slike učitane · dodirni sliku za ceo ekran" : "");
+  }
+  if (mqMobile.addEventListener) mqMobile.addEventListener("change", function () {
+    if (isMobile()) Object.keys(photos).forEach(function (id) {
+      if (!thumbs[id]) fetch(photos[id]).then(function (r) { return r.blob(); }).then(function (b) { makeThumb(b, id); });
+    });
+    renderGrid();
+  });
 
   function pump() {
-    while (loading < 3 && queue.length) {
+    while (loading < 6 && queue.length) {
       var id = queue.shift();
       if (photos[id]) continue;
       loading++;
@@ -156,11 +236,14 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
           if (!j.ok || !j.data) return;
           var bin = atob(j.data), u8 = new Uint8Array(bin.length);
           for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-          photos[id] = URL.createObjectURL(new Blob([u8], { type: "image/jpeg" }));
+          var blob = new Blob([u8], { type: "image/jpeg" });
+          photos[id] = URL.createObjectURL(blob);
+          if (isMobile()) makeThumb(blob, id);
           renderGrid();
           if (pendingSpot === id) { pendingSpot = null; showSpot(id, true); }
           else if (slideIdx < 0) nextSlide();
-        }).catch(function () { queue.push(id); }).then(function () { loading--; setTimeout(pump, 50); });
+        }).catch(function () { retries[id] = (retries[id] || 0) + 1; if (retries[id] <= 4) setTimeout(function () { queue.push(id); pump(); }, 1500 * retries[id]); })
+          .then(function () { loading--; setTimeout(pump, 50); });
       })(id);
     }
   }
@@ -169,13 +252,26 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
   function label(e) { return e.kud + (e.grad ? " · " + e.grad : ""); }
 
   function renderGrid() {
-    var g = $("grid"), shown = entries.filter(function (e) { return photos[e.id]; }).slice(0, 9);
-    var html = "";
+    var g = $("grid"), mob = isMobile();
+    var shown = entries.filter(function (e) { return photos[e.id] && (!mob || thumbs[e.id] || !window.createImageBitmap); });
+    if (!mob) shown = shown.slice(0, 9);
+    var keep = {}, nodes = {};
+    Array.prototype.forEach.call(g.children, function (n) { if (n.dataset && n.dataset.id) nodes[n.dataset.id] = n; });
     shown.forEach(function (e, i) {
-      html += '<div class="tile' + (Date.now() - e.t < 120000 ? " fresh" : "") + '"><img src="' + photos[e.id] + '" alt=""><div class="t"></div></div>';
+      keep[e.id] = 1;
+      var n = nodes[e.id];
+      if (!n) {
+        n = document.createElement("div"); n.dataset.id = e.id;
+        n.innerHTML = '<img alt=""><div class="t"></div>';
+      }
+      n.className = "tile" + (Date.now() - e.t < 120000 ? " fresh" : "");
+      var img = n.firstChild, src = (mob && thumbs[e.id]) ? thumbs[e.id] : photos[e.id];
+      if (img.getAttribute("src") !== src) { img.setAttribute("src", src); if (mob) { img.loading = "lazy"; img.decoding = "async"; } }
+      n.lastChild.textContent = label(e);
+      if (g.children[i] !== n) g.insertBefore(n, g.children[i] || null);
     });
-    g.innerHTML = html;
-    var ts = g.querySelectorAll(".t"); shown.forEach(function (e, i) { ts[i].textContent = label(e); });
+    Array.prototype.slice.call(g.children).forEach(function (n) { if (!n.dataset || !keep[n.dataset.id]) n.remove(); });
+    progress();
   }
 
   function showSpot(id, isNew) {
@@ -213,6 +309,38 @@ main { flex: 1; min-height: 0; display: grid; grid-template-columns: 62fr 38fr; 
     setInterval(refresh, REFRESH_MS);
     slideTimer = setInterval(nextSlide, SLIDE_MS);
   }
+
+  // ---- lightbox (telefon) ----
+  var lbId = null;
+  function lbList() { return entries.filter(function (e) { return photos[e.id]; }); }
+  function lbShow(id) {
+    var e = byId(id); if (!e || !photos[id]) return;
+    lbId = id; $("lb-img").src = photos[id];
+    $("lb-k").textContent = e.kud; $("lb-g").textContent = e.grad || "";
+    $("lb").classList.add("on"); $("lb").setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function lbClose() { $("lb").classList.remove("on"); $("lb").setAttribute("aria-hidden", "true"); $("lb-img").removeAttribute("src"); lbId = null; document.body.style.overflow = ""; }
+  function lbStep(d) { var l = lbList(); if (!l.length || !lbId) return; var i = 0; for (var j = 0; j < l.length; j++) if (l[j].id === lbId) i = j; lbShow(l[(i + d + l.length) % l.length].id); }
+  $("grid").addEventListener("click", function (ev) {
+    if (!isMobile()) return;
+    var t = ev.target.closest ? ev.target.closest(".tile") : null;
+    if (t && t.dataset.id) lbShow(t.dataset.id);
+  });
+  $("lb-x").addEventListener("click", lbClose);
+  $("lb-prev").addEventListener("click", function (ev) { ev.stopPropagation(); lbStep(-1); });
+  $("lb-next").addEventListener("click", function (ev) { ev.stopPropagation(); lbStep(1); });
+  $("lb").addEventListener("click", function (ev) { if (ev.target === $("lb") || ev.target === $("lb-img")) lbClose(); });
+  document.addEventListener("keydown", function (ev) { if (!$("lb").classList.contains("on")) return; if (ev.key === "Escape") lbClose(); if (ev.key === "ArrowLeft") lbStep(-1); if (ev.key === "ArrowRight") lbStep(1); });
+  (function () {
+    var x0 = null, y0 = null;
+    $("lb").addEventListener("touchstart", function (ev) { if (ev.touches.length === 1) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; } }, { passive: true });
+    $("lb").addEventListener("touchend", function (ev) {
+      if (x0 === null) return; var t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) lbStep(dx < 0 ? 1 : -1);
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) lbClose();
+    }, { passive: true });
+  })();
 
   function fs() {
     var d = document, el = d.documentElement;
