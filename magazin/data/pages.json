@@ -1,0 +1,3374 @@
+{
+ "title": "KUD si poš'o? · Foto magazin",
+ "pages_count": 37,
+ "photos_unique": 111,
+ "hotspots": 111,
+ "pages": [
+  {
+   "page": 1,
+   "image": "pages/strana-01.jpg",
+   "style": "cover",
+   "hotspots": []
+  },
+  {
+   "page": 2,
+   "image": "pages/strana-02.jpg",
+   "style": "polaroid-P",
+   "hotspots": [
+    {
+     "photo": 0,
+     "file": "photos/kud-si-poso-01.jpg",
+     "orig": "Bam/Bam_01_0155_B.jpg",
+     "x": 8.109,
+     "y": 5.816,
+     "w": 39.583,
+     "h": 40.635,
+     "poly": [
+      [
+       11.484,
+       5.816
+      ],
+      [
+       47.692,
+       7.841
+      ],
+      [
+       44.317,
+       46.451
+      ],
+      [
+       8.109,
+       44.425
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 1,
+     "file": "photos/kud-si-poso-02.jpg",
+     "orig": "Bam/Bam_02_0155_B.jpg",
+     "x": 52.709,
+     "y": 7.449,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       52.709,
+       9.221
+      ],
+      [
+       88.938,
+       7.449
+      ],
+      [
+       91.891,
+       46.08
+      ],
+      [
+       55.662,
+       47.853
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 2,
+     "file": "photos/kud-si-poso-03.jpg",
+     "orig": "Bambi/Bambi_01_1353_Bec.jpg",
+     "x": 7.926,
+     "y": 48.898,
+     "w": 38.779,
+     "h": 40.17,
+     "poly": [
+      [
+       7.926,
+       50.418
+      ],
+      [
+       44.173,
+       48.898
+      ],
+      [
+       46.705,
+       87.549
+      ],
+      [
+       10.458,
+       89.069
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 3,
+     "file": "photos/kud-si-poso-04.jpg",
+     "orig": "Bambi/Bambi_02_1359_Bec.jpg",
+     "x": 53.294,
+     "y": 47.301,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       56.248,
+       47.301
+      ],
+      [
+       92.476,
+       49.073
+      ],
+      [
+       89.523,
+       87.705
+      ],
+      [
+       53.294,
+       85.932
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "image": "pages/strana-03.jpg",
+   "style": "editorial-L",
+   "hotspots": [
+    {
+     "photo": 9,
+     "file": "photos/kud-si-poso-09.jpg",
+     "orig": "Bambi/Bambi_08_2130_Bec.jpg",
+     "x": 6.759,
+     "y": 8.296,
+     "w": 86.435,
+     "h": 51.852,
+     "poly": [
+      [
+       6.759,
+       8.296
+      ],
+      [
+       93.194,
+       8.296
+      ],
+      [
+       93.194,
+       60.148
+      ],
+      [
+       6.759,
+       60.148
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 12,
+     "file": "photos/kud-si-poso-12.jpg",
+     "orig": "Bambi/Bambi_11_2144_Bec.jpg",
+     "x": 5.556,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       5.556,
+       65.222
+      ],
+      [
+       48.889,
+       65.222
+      ],
+      [
+       48.889,
+       91.222
+      ],
+      [
+       5.556,
+       91.222
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 13,
+     "file": "photos/kud-si-poso-13.jpg",
+     "orig": "Bambi/Bambi_12_2150_Bec.jpg",
+     "x": 51.111,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       51.111,
+       65.222
+      ],
+      [
+       94.444,
+       65.222
+      ],
+      [
+       94.444,
+       91.222
+      ],
+      [
+       51.111,
+       91.222
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "image": "pages/strana-04.jpg",
+   "style": "editorial-P",
+   "hotspots": [
+    {
+     "photo": 4,
+     "file": "photos/kud-si-poso-05.jpg",
+     "orig": "Bambi/Bambi_03_1950_Bec.jpg",
+     "x": 5.556,
+     "y": 19.259,
+     "w": 55.556,
+     "h": 59.259,
+     "poly": [
+      [
+       5.556,
+       19.259
+      ],
+      [
+       61.111,
+       19.259
+      ],
+      [
+       61.111,
+       78.519
+      ],
+      [
+       5.556,
+       78.519
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 5,
+     "file": "photos/kud-si-poso-06.jpg",
+     "orig": "Bambi/Bambi_04_1951_Bec.jpg",
+     "x": 66.296,
+     "y": 14.593,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       66.296,
+       14.593
+      ],
+      [
+       94.444,
+       14.593
+      ],
+      [
+       94.444,
+       44.63
+      ],
+      [
+       66.296,
+       44.63
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 7,
+     "file": "photos/kud-si-poso-07.jpg",
+     "orig": "Bambi/Bambi_06_2128_Bec.jpg",
+     "x": 66.296,
+     "y": 50.148,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       66.296,
+       50.148
+      ],
+      [
+       94.444,
+       50.148
+      ],
+      [
+       94.444,
+       80.185
+      ],
+      [
+       66.296,
+       80.185
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "image": "pages/strana-05.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 14,
+     "file": "photos/kud-si-poso-14.jpg",
+     "orig": "Bambi/Bambi_13_2159_Bec.jpg",
+     "x": 7.546,
+     "y": 9.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       7.546,
+       9.259
+      ],
+      [
+       46.157,
+       9.259
+      ],
+      [
+       46.157,
+       32.407
+      ],
+      [
+       7.546,
+       32.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 15,
+     "file": "photos/kud-si-poso-15.jpg",
+     "orig": "Bambi/Bambi_14_2225_Bec.jpg",
+     "x": 53.843,
+     "y": 9.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       53.843,
+       9.259
+      ],
+      [
+       92.454,
+       9.259
+      ],
+      [
+       92.454,
+       32.407
+      ],
+      [
+       53.843,
+       32.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 21,
+     "file": "photos/kud-si-poso-21.jpg",
+     "orig": "Bambi/Bambi_20_2255_Bec.jpg",
+     "x": 7.546,
+     "y": 37.778,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       7.546,
+       37.778
+      ],
+      [
+       46.157,
+       37.778
+      ],
+      [
+       46.157,
+       60.926
+      ],
+      [
+       7.546,
+       60.926
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 22,
+     "file": "photos/kud-si-poso-22.jpg",
+     "orig": "Bambi/Bambi_21_2255_Bec.jpg",
+     "x": 53.843,
+     "y": 37.778,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       53.843,
+       37.778
+      ],
+      [
+       92.454,
+       37.778
+      ],
+      [
+       92.454,
+       60.926
+      ],
+      [
+       53.843,
+       60.926
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 23,
+     "file": "photos/kud-si-poso-23.jpg",
+     "orig": "Bambi/Bambi_22_2257_Bec.jpg",
+     "x": 7.546,
+     "y": 66.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       7.546,
+       66.259
+      ],
+      [
+       46.157,
+       66.259
+      ],
+      [
+       46.157,
+       89.407
+      ],
+      [
+       7.546,
+       89.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 24,
+     "file": "photos/kud-si-poso-24.jpg",
+     "orig": "Bambi/Bambi_23_2303_bec.jpg",
+     "x": 53.843,
+     "y": 66.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       53.843,
+       66.259
+      ],
+      [
+       92.454,
+       66.259
+      ],
+      [
+       92.454,
+       89.407
+      ],
+      [
+       53.843,
+       89.407
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "image": "pages/strana-06.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 8,
+     "file": "photos/kud-si-poso-08.jpg",
+     "orig": "Bambi/Bambi_07_2129_Bec.jpg",
+     "x": 9.306,
+     "y": 9.259,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       9.306,
+       9.259
+      ],
+      [
+       44.398,
+       9.259
+      ],
+      [
+       44.398,
+       46.667
+      ],
+      [
+       9.306,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 10,
+     "file": "photos/kud-si-poso-10.jpg",
+     "orig": "Bambi/Bambi_09_2131_Bec.jpg",
+     "x": 55.602,
+     "y": 9.259,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       9.259
+      ],
+      [
+       90.694,
+       9.259
+      ],
+      [
+       90.694,
+       46.667
+      ],
+      [
+       55.602,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 11,
+     "file": "photos/kud-si-poso-11.jpg",
+     "orig": "Bambi/Bambi_10_2131_Bec.jpg",
+     "x": 9.306,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       9.306,
+       52.0
+      ],
+      [
+       44.398,
+       52.0
+      ],
+      [
+       44.398,
+       89.407
+      ],
+      [
+       9.306,
+       89.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 16,
+     "file": "photos/kud-si-poso-16.jpg",
+     "orig": "Bambi/Bambi_15_2250_Wien.jpg",
+     "x": 55.602,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       52.0
+      ],
+      [
+       90.694,
+       52.0
+      ],
+      [
+       90.694,
+       89.407
+      ],
+      [
+       55.602,
+       89.407
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "image": "pages/strana-07.jpg",
+   "style": "polaroid-L",
+   "hotspots": [
+    {
+     "photo": 25,
+     "file": "photos/kud-si-poso-25.jpg",
+     "orig": "Bambi/Bambi_24_2308_Bec.jpg",
+     "x": 18.603,
+     "y": 5.805,
+     "w": 63.052,
+     "h": 38.764,
+     "poly": [
+      [
+       20.602,
+       5.805
+      ],
+      [
+       81.655,
+       7.938
+      ],
+      [
+       79.656,
+       44.57
+      ],
+      [
+       18.603,
+       42.437
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 27,
+     "file": "photos/kud-si-poso-27.jpg",
+     "orig": "Bambi/Bambi_26_2333_Bec.jpg",
+     "x": 8.21,
+     "y": 56.516,
+     "w": 38.884,
+     "h": 24.235,
+     "poly": [
+      [
+       8.21,
+       58.583
+      ],
+      [
+       45.156,
+       56.516
+      ],
+      [
+       47.094,
+       78.684
+      ],
+      [
+       10.147,
+       80.751
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 29,
+     "file": "photos/kud-si-poso-29.jpg",
+     "orig": "Bambi/Bambi_28_2342_Wien.jpg",
+     "x": 53.556,
+     "y": 55.897,
+     "w": 38.664,
+     "h": 23.99,
+     "poly": [
+      [
+       55.252,
+       55.897
+      ],
+      [
+       92.22,
+       57.706
+      ],
+      [
+       90.524,
+       79.886
+      ],
+      [
+       53.556,
+       78.078
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "image": "pages/strana-08.jpg",
+   "style": "feature-P2",
+   "hotspots": [
+    {
+     "photo": 17,
+     "file": "photos/kud-si-poso-17.jpg",
+     "orig": "Bambi/Bambi_16_2252_Wien.jpg",
+     "x": 4.444,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       4.444,
+       25.185
+      ],
+      [
+       48.889,
+       25.185
+      ],
+      [
+       48.889,
+       72.593
+      ],
+      [
+       4.444,
+       72.593
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 18,
+     "file": "photos/kud-si-poso-18.jpg",
+     "orig": "Bambi/Bambi_17_2253_Wien.jpg",
+     "x": 51.111,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       51.111,
+       25.185
+      ],
+      [
+       95.556,
+       25.185
+      ],
+      [
+       95.556,
+       72.593
+      ],
+      [
+       51.111,
+       72.593
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "image": "pages/strana-09.jpg",
+   "style": "feature-L1",
+   "hotspots": [
+    {
+     "photo": 31,
+     "file": "photos/kud-si-poso-31.jpg",
+     "orig": "Bambi/Bambi_30_0000_Bec.jpg",
+     "x": 0.0,
+     "y": 18.222,
+     "w": 100.0,
+     "h": 60.0,
+     "poly": [
+      [
+       0.0,
+       18.222
+      ],
+      [
+       100.0,
+       18.222
+      ],
+      [
+       100.0,
+       78.222
+      ],
+      [
+       0.0,
+       78.222
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "image": "pages/strana-10.jpg",
+   "style": "polaroid-P",
+   "hotspots": [
+    {
+     "photo": 19,
+     "file": "photos/kud-si-poso-19.jpg",
+     "orig": "Bambi/Bambi_18_2253_Wien.jpg",
+     "x": 8.109,
+     "y": 5.816,
+     "w": 39.583,
+     "h": 40.635,
+     "poly": [
+      [
+       11.484,
+       5.816
+      ],
+      [
+       47.692,
+       7.841
+      ],
+      [
+       44.317,
+       46.451
+      ],
+      [
+       8.109,
+       44.425
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 20,
+     "file": "photos/kud-si-poso-20.jpg",
+     "orig": "Bambi/Bambi_19_2254_Wien.jpg",
+     "x": 52.709,
+     "y": 7.449,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       52.709,
+       9.221
+      ],
+      [
+       88.938,
+       7.449
+      ],
+      [
+       91.891,
+       46.08
+      ],
+      [
+       55.662,
+       47.853
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 26,
+     "file": "photos/kud-si-poso-26.jpg",
+     "orig": "Bambi/Bambi_25_2317_Bec.jpg",
+     "x": 7.926,
+     "y": 48.898,
+     "w": 38.779,
+     "h": 40.17,
+     "poly": [
+      [
+       7.926,
+       50.418
+      ],
+      [
+       44.173,
+       48.898
+      ],
+      [
+       46.705,
+       87.549
+      ],
+      [
+       10.458,
+       89.069
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 30,
+     "file": "photos/kud-si-poso-30.jpg",
+     "orig": "Bambi/Bambi_29_2343_Wien.jpg",
+     "x": 53.294,
+     "y": 47.301,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       56.248,
+       47.301
+      ],
+      [
+       92.476,
+       49.073
+      ],
+      [
+       89.523,
+       87.705
+      ],
+      [
+       53.294,
+       85.932
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "image": "pages/strana-11.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 37,
+     "file": "photos/kud-si-poso-37.jpg",
+     "orig": "Bambi/Bambi_36_0047_Bec.jpg",
+     "x": 5.833,
+     "y": 15.333,
+     "w": 42.037,
+     "h": 25.222,
+     "poly": [
+      [
+       5.833,
+       15.333
+      ],
+      [
+       47.87,
+       15.333
+      ],
+      [
+       47.87,
+       40.556
+      ],
+      [
+       5.833,
+       40.556
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 38,
+     "file": "photos/kud-si-poso-38.jpg",
+     "orig": "Bambi/Bambi_37_0102_Bec.jpg",
+     "x": 52.13,
+     "y": 15.333,
+     "w": 42.037,
+     "h": 25.222,
+     "poly": [
+      [
+       52.13,
+       15.333
+      ],
+      [
+       94.167,
+       15.333
+      ],
+      [
+       94.167,
+       40.556
+      ],
+      [
+       52.13,
+       40.556
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 39,
+     "file": "photos/kud-si-poso-39.jpg",
+     "orig": "Bambi/Bambi_38_0147_Bec.jpg",
+     "x": 5.833,
+     "y": 58.074,
+     "w": 42.037,
+     "h": 25.222,
+     "poly": [
+      [
+       5.833,
+       58.074
+      ],
+      [
+       47.87,
+       58.074
+      ],
+      [
+       47.87,
+       83.296
+      ],
+      [
+       5.833,
+       83.296
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 41,
+     "file": "photos/kud-si-poso-41.jpg",
+     "orig": "Bambi/Bambi_40_0224_Bec.jpg",
+     "x": 52.13,
+     "y": 61.259,
+     "w": 42.037,
+     "h": 18.926,
+     "poly": [
+      [
+       52.13,
+       61.259
+      ],
+      [
+       94.167,
+       61.259
+      ],
+      [
+       94.167,
+       80.185
+      ],
+      [
+       52.13,
+       80.185
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "image": "pages/strana-12.jpg",
+   "style": "editorial-P",
+   "hotspots": [
+    {
+     "photo": 32,
+     "file": "photos/kud-si-poso-32.jpg",
+     "orig": "Bambi/Bambi_31_0007_Wien.jpg",
+     "x": 38.889,
+     "y": 19.259,
+     "w": 55.556,
+     "h": 59.259,
+     "poly": [
+      [
+       38.889,
+       19.259
+      ],
+      [
+       94.444,
+       19.259
+      ],
+      [
+       94.444,
+       78.519
+      ],
+      [
+       38.889,
+       78.519
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 33,
+     "file": "photos/kud-si-poso-33.jpg",
+     "orig": "Bambi/Bambi_32_0024_Bec.jpg",
+     "x": 10.926,
+     "y": 14.593,
+     "w": 17.361,
+     "h": 30.074,
+     "poly": [
+      [
+       10.926,
+       14.593
+      ],
+      [
+       28.287,
+       14.593
+      ],
+      [
+       28.287,
+       44.667
+      ],
+      [
+       10.926,
+       44.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 34,
+     "file": "photos/kud-si-poso-34.jpg",
+     "orig": "Bambi/Bambi_33_0024_Bec.jpg",
+     "x": 5.556,
+     "y": 50.148,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       5.556,
+       50.148
+      ],
+      [
+       33.704,
+       50.148
+      ],
+      [
+       33.704,
+       80.185
+      ],
+      [
+       5.556,
+       80.185
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "image": "pages/strana-13.jpg",
+   "style": "editorial-L",
+   "hotspots": [
+    {
+     "photo": 43,
+     "file": "photos/kud-si-poso-43.jpg",
+     "orig": "Bambi-x-Vidovdan/Bambi-x-Vidovdan_01_2341_Bec.jpg",
+     "x": 6.759,
+     "y": 8.296,
+     "w": 86.435,
+     "h": 51.852,
+     "poly": [
+      [
+       6.759,
+       8.296
+      ],
+      [
+       93.194,
+       8.296
+      ],
+      [
+       93.194,
+       60.148
+      ],
+      [
+       6.759,
+       60.148
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 45,
+     "file": "photos/kud-si-poso-45.jpg",
+     "orig": "KUD-Djido-Becej/KUD-Djido-Becej_02_0109_Becej.jpg",
+     "x": 5.556,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       5.556,
+       65.222
+      ],
+      [
+       48.889,
+       65.222
+      ],
+      [
+       48.889,
+       91.222
+      ],
+      [
+       5.556,
+       91.222
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 46,
+     "file": "photos/kud-si-poso-46.jpg",
+     "orig": "KUD-Djido-Becej/KUD-Djido-Becej_03_0420_Becej.jpg",
+     "x": 51.111,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       51.111,
+       65.222
+      ],
+      [
+       94.444,
+       65.222
+      ],
+      [
+       94.444,
+       91.222
+      ],
+      [
+       51.111,
+       91.222
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "image": "pages/strana-14.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 35,
+     "file": "photos/kud-si-poso-35.jpg",
+     "orig": "Bambi/Bambi_34_0025_Bec.jpg",
+     "x": 16.065,
+     "y": 9.259,
+     "w": 21.574,
+     "h": 37.407,
+     "poly": [
+      [
+       16.065,
+       9.259
+      ],
+      [
+       37.639,
+       9.259
+      ],
+      [
+       37.639,
+       46.667
+      ],
+      [
+       16.065,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 36,
+     "file": "photos/kud-si-poso-36.jpg",
+     "orig": "Bambi/Bambi_35_0032_Wien.jpg",
+     "x": 55.602,
+     "y": 9.259,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       9.259
+      ],
+      [
+       90.694,
+       9.259
+      ],
+      [
+       90.694,
+       46.667
+      ],
+      [
+       55.602,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 40,
+     "file": "photos/kud-si-poso-40.jpg",
+     "orig": "Bambi/Bambi_39_0148_Bec.jpg",
+     "x": 9.306,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       9.306,
+       52.0
+      ],
+      [
+       44.398,
+       52.0
+      ],
+      [
+       44.398,
+       89.407
+      ],
+      [
+       9.306,
+       89.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 42,
+     "file": "photos/kud-si-poso-42.jpg",
+     "orig": "Bambi-x-Leobersdorf/Bambi-x-Leobersdorf_01_2341_Bec.jpg",
+     "x": 55.602,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       52.0
+      ],
+      [
+       90.694,
+       52.0
+      ],
+      [
+       90.694,
+       89.407
+      ],
+      [
+       55.602,
+       89.407
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "image": "pages/strana-15.jpg",
+   "style": "polaroid-L",
+   "hotspots": [
+    {
+     "photo": 47,
+     "file": "photos/kud-si-poso-47.jpg",
+     "orig": "KUD-Jedinstvo/KUD-Jedinstvo_01_0049_Bec.jpg",
+     "x": 18.603,
+     "y": 5.805,
+     "w": 63.052,
+     "h": 38.764,
+     "poly": [
+      [
+       20.602,
+       5.805
+      ],
+      [
+       81.655,
+       7.938
+      ],
+      [
+       79.656,
+       44.57
+      ],
+      [
+       18.603,
+       42.437
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 48,
+     "file": "photos/kud-si-poso-48.jpg",
+     "orig": "KUD-Jedinstvo-Bec/KUD-Jedinstvo-Bec_01_2350_Bec.jpg",
+     "x": 8.21,
+     "y": 56.516,
+     "w": 38.884,
+     "h": 24.235,
+     "poly": [
+      [
+       8.21,
+       58.583
+      ],
+      [
+       45.156,
+       56.516
+      ],
+      [
+       47.094,
+       78.684
+      ],
+      [
+       10.147,
+       80.751
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 49,
+     "file": "photos/kud-si-poso-49.jpg",
+     "orig": "KUD-Jedinstvo-Bec/KUD-Jedinstvo-Bec_02_0048_Bec.jpg",
+     "x": 53.556,
+     "y": 55.897,
+     "w": 38.664,
+     "h": 23.99,
+     "poly": [
+      [
+       55.252,
+       55.897
+      ],
+      [
+       92.22,
+       57.706
+      ],
+      [
+       90.524,
+       79.886
+      ],
+      [
+       53.556,
+       78.078
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "image": "pages/strana-16.jpg",
+   "style": "polaroid-P",
+   "hotspots": [
+    {
+     "photo": 44,
+     "file": "photos/kud-si-poso-44.jpg",
+     "orig": "KUD-Djido-Becej/KUD-Djido-Becej_01_0108_Becej.jpg",
+     "x": 8.109,
+     "y": 5.816,
+     "w": 39.583,
+     "h": 40.635,
+     "poly": [
+      [
+       11.484,
+       5.816
+      ],
+      [
+       47.692,
+       7.841
+      ],
+      [
+       44.317,
+       46.451
+      ],
+      [
+       8.109,
+       44.425
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 50,
+     "file": "photos/kud-si-poso-50.jpg",
+     "orig": "kiki-cam/kiki-cam_01_0135_kiki-cam.jpg",
+     "x": 52.709,
+     "y": 7.449,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       52.709,
+       9.221
+      ],
+      [
+       88.938,
+       7.449
+      ],
+      [
+       91.891,
+       46.08
+      ],
+      [
+       55.662,
+       47.853
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 51,
+     "file": "photos/kud-si-poso-51.jpg",
+     "orig": "kiki-cam/kiki-cam_02_0136_kiki-cam.jpg",
+     "x": 7.926,
+     "y": 48.898,
+     "w": 38.779,
+     "h": 40.17,
+     "poly": [
+      [
+       7.926,
+       50.418
+      ],
+      [
+       44.173,
+       48.898
+      ],
+      [
+       46.705,
+       87.549
+      ],
+      [
+       10.458,
+       89.069
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 54,
+     "file": "photos/kud-si-poso-54.jpg",
+     "orig": "kiki-cam/kiki-cam_05_0139_kiki-cam.jpg",
+     "x": 53.294,
+     "y": 47.301,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       56.248,
+       47.301
+      ],
+      [
+       92.476,
+       49.073
+      ],
+      [
+       89.523,
+       87.705
+      ],
+      [
+       53.294,
+       85.932
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "image": "pages/strana-17.jpg",
+   "style": "feature-L2",
+   "hotspots": [
+    {
+     "photo": 52,
+     "file": "photos/kud-si-poso-52.jpg",
+     "orig": "kiki-cam/kiki-cam_03_0137_kiki-cam.jpg",
+     "x": 16.667,
+     "y": 7.407,
+     "w": 66.667,
+     "h": 40.0,
+     "poly": [
+      [
+       16.667,
+       7.407
+      ],
+      [
+       83.333,
+       7.407
+      ],
+      [
+       83.333,
+       47.407
+      ],
+      [
+       16.667,
+       47.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 53,
+     "file": "photos/kud-si-poso-53.jpg",
+     "orig": "kiki-cam/kiki-cam_04_0139_kiki-cam.jpg",
+     "x": 16.667,
+     "y": 51.111,
+     "w": 66.667,
+     "h": 40.0,
+     "poly": [
+      [
+       16.667,
+       51.111
+      ],
+      [
+       83.333,
+       51.111
+      ],
+      [
+       83.333,
+       91.111
+      ],
+      [
+       16.667,
+       91.111
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "image": "pages/strana-18.jpg",
+   "style": "feature-P2",
+   "hotspots": [
+    {
+     "photo": 55,
+     "file": "photos/kud-si-poso-55.jpg",
+     "orig": "kiki-cam/kiki-cam_06_0140_kiki-cam.jpg",
+     "x": 4.444,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       4.444,
+       25.185
+      ],
+      [
+       48.889,
+       25.185
+      ],
+      [
+       48.889,
+       72.593
+      ],
+      [
+       4.444,
+       72.593
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 56,
+     "file": "photos/kud-si-poso-56.jpg",
+     "orig": "kiki-cam/kiki-cam_07_0143_kiki-cam.jpg",
+     "x": 51.111,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       51.111,
+       25.185
+      ],
+      [
+       95.556,
+       25.185
+      ],
+      [
+       95.556,
+       72.593
+      ],
+      [
+       51.111,
+       72.593
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "image": "pages/strana-19.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 58,
+     "file": "photos/kud-si-poso-58.jpg",
+     "orig": "KUD-Kolo/KUD-Kolo_01_2319_Maria-Enzersdorf.jpg",
+     "x": 7.546,
+     "y": 9.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       7.546,
+       9.259
+      ],
+      [
+       46.157,
+       9.259
+      ],
+      [
+       46.157,
+       32.407
+      ],
+      [
+       7.546,
+       32.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 59,
+     "file": "photos/kud-si-poso-59.jpg",
+     "orig": "KUD-less/KUD-less_01_0104_Bec.jpg",
+     "x": 53.843,
+     "y": 9.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       53.843,
+       9.259
+      ],
+      [
+       92.454,
+       9.259
+      ],
+      [
+       92.454,
+       32.407
+      ],
+      [
+       53.843,
+       32.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 61,
+     "file": "photos/kud-si-poso-61.jpg",
+     "orig": "Mladost/Mladost_01_2332_Leobersdorf.jpg",
+     "x": 7.546,
+     "y": 37.778,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       7.546,
+       37.778
+      ],
+      [
+       46.157,
+       37.778
+      ],
+      [
+       46.157,
+       60.926
+      ],
+      [
+       7.546,
+       60.926
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 63,
+     "file": "photos/kud-si-poso-63.jpg",
+     "orig": "Mladost/Mladost_03_2334_Leobersdorf.jpg",
+     "x": 53.843,
+     "y": 37.778,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       53.843,
+       37.778
+      ],
+      [
+       92.454,
+       37.778
+      ],
+      [
+       92.454,
+       60.926
+      ],
+      [
+       53.843,
+       60.926
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 65,
+     "file": "photos/kud-si-poso-65.jpg",
+     "orig": "Mladost/Mladost_05_2336_Leobersdorf.jpg",
+     "x": 7.546,
+     "y": 66.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       7.546,
+       66.259
+      ],
+      [
+       46.157,
+       66.259
+      ],
+      [
+       46.157,
+       89.407
+      ],
+      [
+       7.546,
+       89.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 66,
+     "file": "photos/kud-si-poso-66.jpg",
+     "orig": "KUD-Mladost-Leobersdorf/KUD-Mladost-Leobersdorf_01_2332.jpg",
+     "x": 53.843,
+     "y": 66.259,
+     "w": 38.611,
+     "h": 23.148,
+     "poly": [
+      [
+       53.843,
+       66.259
+      ],
+      [
+       92.454,
+       66.259
+      ],
+      [
+       92.454,
+       89.407
+      ],
+      [
+       53.843,
+       89.407
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "image": "pages/strana-20.jpg",
+   "style": "editorial-P",
+   "hotspots": [
+    {
+     "photo": 57,
+     "file": "photos/kud-si-poso-57.jpg",
+     "orig": "kiki-cam/kiki-cam_08_0144_kiki-cam.jpg",
+     "x": 5.556,
+     "y": 19.259,
+     "w": 55.556,
+     "h": 59.259,
+     "poly": [
+      [
+       5.556,
+       19.259
+      ],
+      [
+       61.111,
+       19.259
+      ],
+      [
+       61.111,
+       78.519
+      ],
+      [
+       5.556,
+       78.519
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 60,
+     "file": "photos/kud-si-poso-60.jpg",
+     "orig": "KUD-less/KUD-less_02_0104_Cude.jpg",
+     "x": 66.296,
+     "y": 14.593,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       66.296,
+       14.593
+      ],
+      [
+       94.444,
+       14.593
+      ],
+      [
+       94.444,
+       44.63
+      ],
+      [
+       66.296,
+       44.63
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 62,
+     "file": "photos/kud-si-poso-62.jpg",
+     "orig": "Mladost/Mladost_02_2333_Leobersdorf.jpg",
+     "x": 66.296,
+     "y": 50.148,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       66.296,
+       50.148
+      ],
+      [
+       94.444,
+       50.148
+      ],
+      [
+       94.444,
+       80.185
+      ],
+      [
+       66.296,
+       80.185
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "image": "pages/strana-21.jpg",
+   "style": "editorial-L",
+   "hotspots": [
+    {
+     "photo": 70,
+     "file": "photos/kud-si-poso-69.jpg",
+     "orig": "KUD-Moki/KUD-Moki_02_0240.jpg",
+     "x": 6.759,
+     "y": 8.296,
+     "w": 86.435,
+     "h": 51.852,
+     "poly": [
+      [
+       6.759,
+       8.296
+      ],
+      [
+       93.194,
+       8.296
+      ],
+      [
+       93.194,
+       60.148
+      ],
+      [
+       6.759,
+       60.148
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 71,
+     "file": "photos/kud-si-poso-70.jpg",
+     "orig": "nmpppp/nmpppp_01_0131_nmppp.jpg",
+     "x": 5.556,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       5.556,
+       65.222
+      ],
+      [
+       48.889,
+       65.222
+      ],
+      [
+       48.889,
+       91.222
+      ],
+      [
+       5.556,
+       91.222
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 73,
+     "file": "photos/kud-si-poso-72.jpg",
+     "orig": "nmpppp/nmpppp_03_0132_nmppp.jpg",
+     "x": 51.111,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       51.111,
+       65.222
+      ],
+      [
+       94.444,
+       65.222
+      ],
+      [
+       94.444,
+       91.222
+      ],
+      [
+       51.111,
+       91.222
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "image": "pages/strana-22.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 64,
+     "file": "photos/kud-si-poso-64.jpg",
+     "orig": "Mladost/Mladost_04_2334_Leobersdorf.jpg",
+     "x": 9.306,
+     "y": 9.259,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       9.306,
+       9.259
+      ],
+      [
+       44.398,
+       9.259
+      ],
+      [
+       44.398,
+       46.667
+      ],
+      [
+       9.306,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 68,
+     "file": "photos/kud-si-poso-67.jpg",
+     "orig": "KUD-Mladost-Leobersdorf-Skud-Vidovdan/KUD-Mladost-Leobersdorf-Skud-Vidovdan_01_0021_Bec.jpg",
+     "x": 55.602,
+     "y": 9.259,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       9.259
+      ],
+      [
+       90.694,
+       9.259
+      ],
+      [
+       90.694,
+       46.667
+      ],
+      [
+       55.602,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 69,
+     "file": "photos/kud-si-poso-68.jpg",
+     "orig": "KUD-Moki/KUD-Moki_01_0122_Bec.jpg",
+     "x": 9.306,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       9.306,
+       52.0
+      ],
+      [
+       44.398,
+       52.0
+      ],
+      [
+       44.398,
+       89.407
+      ],
+      [
+       9.306,
+       89.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 72,
+     "file": "photos/kud-si-poso-71.jpg",
+     "orig": "nmpppp/nmpppp_02_0132_nmppp.jpg",
+     "x": 55.602,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       52.0
+      ],
+      [
+       90.694,
+       52.0
+      ],
+      [
+       90.694,
+       89.407
+      ],
+      [
+       55.602,
+       89.407
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "image": "pages/strana-23.jpg",
+   "style": "polaroid-L",
+   "hotspots": [
+    {
+     "photo": 75,
+     "file": "photos/kud-si-poso-74.jpg",
+     "orig": "nmpppp/nmpppp_05_0135_nmppp.jpg",
+     "x": 18.603,
+     "y": 5.805,
+     "w": 63.052,
+     "h": 38.764,
+     "poly": [
+      [
+       20.602,
+       5.805
+      ],
+      [
+       81.655,
+       7.938
+      ],
+      [
+       79.656,
+       44.57
+      ],
+      [
+       18.603,
+       42.437
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 78,
+     "file": "photos/kud-si-poso-77.jpg",
+     "orig": "Npr-Bambi/Npr-Bambi_03_0030_Npr-Bec.jpg",
+     "x": 8.21,
+     "y": 56.516,
+     "w": 38.884,
+     "h": 24.235,
+     "poly": [
+      [
+       8.21,
+       58.583
+      ],
+      [
+       45.156,
+       56.516
+      ],
+      [
+       47.094,
+       78.684
+      ],
+      [
+       10.147,
+       80.751
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 80,
+     "file": "photos/kud-si-poso-79.jpg",
+     "orig": "Npr-Bambi/Npr-Bambi_05_0031_Npr-Bec.jpg",
+     "x": 53.556,
+     "y": 55.897,
+     "w": 38.664,
+     "h": 23.99,
+     "poly": [
+      [
+       55.252,
+       55.897
+      ],
+      [
+       92.22,
+       57.706
+      ],
+      [
+       90.524,
+       79.886
+      ],
+      [
+       53.556,
+       78.078
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "image": "pages/strana-24.jpg",
+   "style": "polaroid-P",
+   "hotspots": [
+    {
+     "photo": 74,
+     "file": "photos/kud-si-poso-73.jpg",
+     "orig": "nmpppp/nmpppp_04_0134_nmppp.jpg",
+     "x": 8.109,
+     "y": 5.816,
+     "w": 39.583,
+     "h": 40.635,
+     "poly": [
+      [
+       11.484,
+       5.816
+      ],
+      [
+       47.692,
+       7.841
+      ],
+      [
+       44.317,
+       46.451
+      ],
+      [
+       8.109,
+       44.425
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 76,
+     "file": "photos/kud-si-poso-75.jpg",
+     "orig": "Npr-Bambi/Npr-Bambi_01_0028_Npr-Bec.jpg",
+     "x": 52.709,
+     "y": 7.449,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       52.709,
+       9.221
+      ],
+      [
+       88.938,
+       7.449
+      ],
+      [
+       91.891,
+       46.08
+      ],
+      [
+       55.662,
+       47.853
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 77,
+     "file": "photos/kud-si-poso-76.jpg",
+     "orig": "Npr-Bambi/Npr-Bambi_02_0028_Npr-Bec.jpg",
+     "x": 7.926,
+     "y": 48.898,
+     "w": 38.779,
+     "h": 40.17,
+     "poly": [
+      [
+       7.926,
+       50.418
+      ],
+      [
+       44.173,
+       48.898
+      ],
+      [
+       46.705,
+       87.549
+      ],
+      [
+       10.458,
+       89.069
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 79,
+     "file": "photos/kud-si-poso-78.jpg",
+     "orig": "Npr-Bambi/Npr-Bambi_04_0031_Npr-Bec.jpg",
+     "x": 53.294,
+     "y": 47.301,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       56.248,
+       47.301
+      ],
+      [
+       92.476,
+       49.073
+      ],
+      [
+       89.523,
+       87.705
+      ],
+      [
+       53.294,
+       85.932
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "image": "pages/strana-25.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 91,
+     "file": "photos/kud-si-poso-90.jpg",
+     "orig": "SKC-Mokranjac-i-KUD-Mladost/SKC-Mokranjac-i-KUD-Mladost_01_2333_Bec-i-Leobersdorf.jpg",
+     "x": 5.833,
+     "y": 15.333,
+     "w": 42.037,
+     "h": 25.222,
+     "poly": [
+      [
+       5.833,
+       15.333
+      ],
+      [
+       47.87,
+       15.333
+      ],
+      [
+       47.87,
+       40.556
+      ],
+      [
+       5.833,
+       40.556
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 92,
+     "file": "photos/kud-si-poso-91.jpg",
+     "orig": "STAFF/STAFF_01_2302_Bec.jpg",
+     "x": 52.13,
+     "y": 15.333,
+     "w": 42.037,
+     "h": 25.222,
+     "poly": [
+      [
+       52.13,
+       15.333
+      ],
+      [
+       94.167,
+       15.333
+      ],
+      [
+       94.167,
+       40.556
+      ],
+      [
+       52.13,
+       40.556
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 94,
+     "file": "photos/kud-si-poso-92.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_01_2232_Ljubljana.jpg",
+     "x": 5.833,
+     "y": 58.074,
+     "w": 42.037,
+     "h": 25.222,
+     "poly": [
+      [
+       5.833,
+       58.074
+      ],
+      [
+       47.87,
+       58.074
+      ],
+      [
+       47.87,
+       83.296
+      ],
+      [
+       5.833,
+       83.296
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 97,
+     "file": "photos/kud-si-poso-95.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_04_2336_Ljubljana.jpg",
+     "x": 52.13,
+     "y": 58.074,
+     "w": 42.037,
+     "h": 25.222,
+     "poly": [
+      [
+       52.13,
+       58.074
+      ],
+      [
+       94.167,
+       58.074
+      ],
+      [
+       94.167,
+       83.296
+      ],
+      [
+       52.13,
+       83.296
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "image": "pages/strana-26.jpg",
+   "style": "feature-P2",
+   "hotspots": [
+    {
+     "photo": 81,
+     "file": "photos/kud-si-poso-80.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_01_0045_Npr-Sloba.jpg",
+     "x": 4.444,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       4.444,
+       25.185
+      ],
+      [
+       48.889,
+       25.185
+      ],
+      [
+       48.889,
+       72.593
+      ],
+      [
+       4.444,
+       72.593
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 82,
+     "file": "photos/kud-si-poso-81.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_02_0046_Npr-Sloba.jpg",
+     "x": 51.111,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       51.111,
+       25.185
+      ],
+      [
+       95.556,
+       25.185
+      ],
+      [
+       95.556,
+       72.593
+      ],
+      [
+       51.111,
+       72.593
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "image": "pages/strana-27.jpg",
+   "style": "feature-L1",
+   "hotspots": [
+    {
+     "photo": 106,
+     "file": "photos/kud-si-poso-103.jpg",
+     "orig": "SKUD-VIDOVDAN-KSD-BAMBI/SKUD-VIDOVDAN-KSD-BAMBI_02_2341_Bec.jpg",
+     "x": 0.0,
+     "y": 18.222,
+     "w": 100.0,
+     "h": 60.0,
+     "poly": [
+      [
+       0.0,
+       18.222
+      ],
+      [
+       100.0,
+       18.222
+      ],
+      [
+       100.0,
+       78.222
+      ],
+      [
+       0.0,
+       78.222
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "image": "pages/strana-28.jpg",
+   "style": "editorial-P",
+   "hotspots": [
+    {
+     "photo": 83,
+     "file": "photos/kud-si-poso-82.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_03_0046_Npr-Sloba.jpg",
+     "x": 38.889,
+     "y": 19.259,
+     "w": 55.556,
+     "h": 59.259,
+     "poly": [
+      [
+       38.889,
+       19.259
+      ],
+      [
+       94.444,
+       19.259
+      ],
+      [
+       94.444,
+       78.519
+      ],
+      [
+       38.889,
+       78.519
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 84,
+     "file": "photos/kud-si-poso-83.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_04_0047_Npr-Sloba.jpg",
+     "x": 5.556,
+     "y": 14.593,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       5.556,
+       14.593
+      ],
+      [
+       33.704,
+       14.593
+      ],
+      [
+       33.704,
+       44.63
+      ],
+      [
+       5.556,
+       44.63
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 85,
+     "file": "photos/kud-si-poso-84.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_05_0048_Npr-Sloba.jpg",
+     "x": 5.556,
+     "y": 50.148,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       5.556,
+       50.148
+      ],
+      [
+       33.704,
+       50.148
+      ],
+      [
+       33.704,
+       80.185
+      ],
+      [
+       5.556,
+       80.185
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "image": "pages/strana-29.jpg",
+   "style": "editorial-L",
+   "hotspots": [
+    {
+     "photo": 108,
+     "file": "photos/kud-si-poso-105.jpg",
+     "orig": "vidovdan-x-lepbersdprf/vidovdan-x-lepbersdprf_01_2341_bec-ljubljana.jpg",
+     "x": 6.759,
+     "y": 8.296,
+     "w": 86.435,
+     "h": 51.852,
+     "poly": [
+      [
+       6.759,
+       8.296
+      ],
+      [
+       93.194,
+       8.296
+      ],
+      [
+       93.194,
+       60.148
+      ],
+      [
+       6.759,
+       60.148
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 109,
+     "file": "photos/kud-si-poso-106.jpg",
+     "orig": "KUD-ZAVICAJ/KUD-ZAVICAJ_01_0122_Tulln.jpg",
+     "x": 5.556,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       5.556,
+       65.222
+      ],
+      [
+       48.889,
+       65.222
+      ],
+      [
+       48.889,
+       91.222
+      ],
+      [
+       5.556,
+       91.222
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 113,
+     "file": "photos/kud-si-poso-110.jpg",
+     "orig": "KUD-ZAVICAJ-X-MLADOST-X-Mokranjac/KUD-ZAVICAJ-X-MLADOST-X-Mokranjac_01_0121_Tulln-X-Leobersdorf-X-Bec.jpg",
+     "x": 51.111,
+     "y": 65.222,
+     "w": 43.333,
+     "h": 26.0,
+     "poly": [
+      [
+       51.111,
+       65.222
+      ],
+      [
+       94.444,
+       65.222
+      ],
+      [
+       94.444,
+       91.222
+      ],
+      [
+       51.111,
+       91.222
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "image": "pages/strana-30.jpg",
+   "style": "film-2",
+   "hotspots": [
+    {
+     "photo": 86,
+     "file": "photos/kud-si-poso-85.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_06_0049_Npr-Sloba.jpg",
+     "x": 9.306,
+     "y": 9.259,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       9.306,
+       9.259
+      ],
+      [
+       44.398,
+       9.259
+      ],
+      [
+       44.398,
+       46.667
+      ],
+      [
+       9.306,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 87,
+     "file": "photos/kud-si-poso-86.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_07_0049_Npr-Sloba.jpg",
+     "x": 55.602,
+     "y": 9.259,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       9.259
+      ],
+      [
+       90.694,
+       9.259
+      ],
+      [
+       90.694,
+       46.667
+      ],
+      [
+       55.602,
+       46.667
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 89,
+     "file": "photos/kud-si-poso-88.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_09_0052_Posaljite-Mi-Da-Ne-Bude-Problema.jpg",
+     "x": 9.306,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       9.306,
+       52.0
+      ],
+      [
+       44.398,
+       52.0
+      ],
+      [
+       44.398,
+       89.407
+      ],
+      [
+       9.306,
+       89.407
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 90,
+     "file": "photos/kud-si-poso-89.jpg",
+     "orig": "KUD-Pedja/KUD-Pedja_01_1001_Bec.jpg",
+     "x": 55.602,
+     "y": 52.0,
+     "w": 35.093,
+     "h": 37.407,
+     "poly": [
+      [
+       55.602,
+       52.0
+      ],
+      [
+       90.694,
+       52.0
+      ],
+      [
+       90.694,
+       89.407
+      ],
+      [
+       55.602,
+       89.407
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "image": "pages/strana-31.jpg",
+   "style": "feature-L1",
+   "hotspots": [
+    {
+     "photo": 114,
+     "file": "photos/kud-si-poso-111.jpg",
+     "orig": "KUD-ZAVICAJ-x-ZMAJ/KUD-ZAVICAJ-x-ZMAJ_01_0124_Tulln-X-Sollenau.jpg",
+     "x": 0.0,
+     "y": 18.222,
+     "w": 100.0,
+     "h": 60.0,
+     "poly": [
+      [
+       0.0,
+       18.222
+      ],
+      [
+       100.0,
+       18.222
+      ],
+      [
+       100.0,
+       78.222
+      ],
+      [
+       0.0,
+       78.222
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "image": "pages/strana-32.jpg",
+   "style": "polaroid-P",
+   "hotspots": [
+    {
+     "photo": 95,
+     "file": "photos/kud-si-poso-93.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_02_2234_Ljubljana.jpg",
+     "x": 8.109,
+     "y": 5.816,
+     "w": 39.583,
+     "h": 40.635,
+     "poly": [
+      [
+       11.484,
+       5.816
+      ],
+      [
+       47.692,
+       7.841
+      ],
+      [
+       44.317,
+       46.451
+      ],
+      [
+       8.109,
+       44.425
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 96,
+     "file": "photos/kud-si-poso-94.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_03_2336_Ljubljana.jpg",
+     "x": 52.709,
+     "y": 7.449,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       52.709,
+       9.221
+      ],
+      [
+       88.938,
+       7.449
+      ],
+      [
+       91.891,
+       46.08
+      ],
+      [
+       55.662,
+       47.853
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 98,
+     "file": "photos/kud-si-poso-96.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_05_2340_Ljubljana.jpg",
+     "x": 7.926,
+     "y": 48.898,
+     "w": 38.779,
+     "h": 40.17,
+     "poly": [
+      [
+       7.926,
+       50.418
+      ],
+      [
+       44.173,
+       48.898
+      ],
+      [
+       46.705,
+       87.549
+      ],
+      [
+       10.458,
+       89.069
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 99,
+     "file": "photos/kud-si-poso-97.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_06_2341_Ljubljana.jpg",
+     "x": 53.294,
+     "y": 47.301,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       56.248,
+       47.301
+      ],
+      [
+       92.476,
+       49.073
+      ],
+      [
+       89.523,
+       87.705
+      ],
+      [
+       53.294,
+       85.932
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "image": "pages/strana-33.jpg",
+   "style": "editorial-P",
+   "hotspots": [
+    {
+     "photo": 100,
+     "file": "photos/kud-si-poso-98.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_07_2344_Ljubljana.jpg",
+     "x": 5.556,
+     "y": 19.259,
+     "w": 55.556,
+     "h": 59.259,
+     "poly": [
+      [
+       5.556,
+       19.259
+      ],
+      [
+       61.111,
+       19.259
+      ],
+      [
+       61.111,
+       78.519
+      ],
+      [
+       5.556,
+       78.519
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 101,
+     "file": "photos/kud-si-poso-99.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_08_0129_ljubljana.jpg",
+     "x": 66.296,
+     "y": 14.593,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       66.296,
+       14.593
+      ],
+      [
+       94.444,
+       14.593
+      ],
+      [
+       94.444,
+       44.63
+      ],
+      [
+       66.296,
+       44.63
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 102,
+     "file": "photos/kud-si-poso-100.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_09_0129_ljubljana.jpg",
+     "x": 66.296,
+     "y": 50.148,
+     "w": 28.148,
+     "h": 30.037,
+     "poly": [
+      [
+       66.296,
+       50.148
+      ],
+      [
+       94.444,
+       50.148
+      ],
+      [
+       94.444,
+       80.185
+      ],
+      [
+       66.296,
+       80.185
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "image": "pages/strana-34.jpg",
+   "style": "polaroid-P",
+   "hotspots": [
+    {
+     "photo": 104,
+     "file": "photos/kud-si-poso-101.jpg",
+     "orig": "SKUD-VIDOVDAN/SKUD-VIDOVDAN_11_0130_ljubljana.jpg",
+     "x": 8.109,
+     "y": 5.816,
+     "w": 39.583,
+     "h": 40.635,
+     "poly": [
+      [
+       11.484,
+       5.816
+      ],
+      [
+       47.692,
+       7.841
+      ],
+      [
+       44.317,
+       46.451
+      ],
+      [
+       8.109,
+       44.425
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 105,
+     "file": "photos/kud-si-poso-102.jpg",
+     "orig": "SKUD-VIDOVDAN-KSD-BAMBI/SKUD-VIDOVDAN-KSD-BAMBI_01_2341_Ljubljana-Bec.jpg",
+     "x": 52.709,
+     "y": 7.449,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       52.709,
+       9.221
+      ],
+      [
+       88.938,
+       7.449
+      ],
+      [
+       91.891,
+       46.08
+      ],
+      [
+       55.662,
+       47.853
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 107,
+     "file": "photos/kud-si-poso-104.jpg",
+     "orig": "SKUD-VIDOVDAN-KSD-BAMBI/SKUD-VIDOVDAN-KSD-BAMBI_03_0119_bec.jpg",
+     "x": 7.926,
+     "y": 48.898,
+     "w": 38.779,
+     "h": 40.17,
+     "poly": [
+      [
+       7.926,
+       50.418
+      ],
+      [
+       44.173,
+       48.898
+      ],
+      [
+       46.705,
+       87.549
+      ],
+      [
+       10.458,
+       89.069
+      ]
+     ],
+     "rotated": true
+    },
+    {
+     "photo": 110,
+     "file": "photos/kud-si-poso-107.jpg",
+     "orig": "KUD-Zavicaj-Tulln/KUD-Zavicaj-Tulln_01_0100_Tulln.jpg",
+     "x": 53.294,
+     "y": 47.301,
+     "w": 39.182,
+     "h": 40.404,
+     "poly": [
+      [
+       56.248,
+       47.301
+      ],
+      [
+       92.476,
+       49.073
+      ],
+      [
+       89.523,
+       87.705
+      ],
+      [
+       53.294,
+       85.932
+      ]
+     ],
+     "rotated": true
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "image": "pages/strana-35.jpg",
+   "style": "feature-P2",
+   "hotspots": [
+    {
+     "photo": 111,
+     "file": "photos/kud-si-poso-108.jpg",
+     "orig": "KUD-Zavicaj-Tulln/KUD-Zavicaj-Tulln_02_0101_Tulln.jpg",
+     "x": 4.444,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       4.444,
+       25.185
+      ],
+      [
+       48.889,
+       25.185
+      ],
+      [
+       48.889,
+       72.593
+      ],
+      [
+       4.444,
+       72.593
+      ]
+     ],
+     "rotated": false
+    },
+    {
+     "photo": 112,
+     "file": "photos/kud-si-poso-109.jpg",
+     "orig": "KUD-ZAVICAJ-x-MLADOST/KUD-ZAVICAJ-x-MLADOST_01_0123_Tulln-X-LEOBERSDORF.jpg",
+     "x": 51.111,
+     "y": 25.185,
+     "w": 44.444,
+     "h": 47.407,
+     "poly": [
+      [
+       51.111,
+       25.185
+      ],
+      [
+       95.556,
+       25.185
+      ],
+      [
+       95.556,
+       72.593
+      ],
+      [
+       51.111,
+       72.593
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "image": "pages/strana-36.jpg",
+   "style": "feature-P1",
+   "hotspots": [
+    {
+     "photo": 88,
+     "file": "photos/kud-si-poso-87.jpg",
+     "orig": "Npr-Sloba/Npr-Sloba_08_0051_Posaljite-Mi-Da-Ne-Bude-Problema.jpg",
+     "x": 11.111,
+     "y": 6.667,
+     "w": 77.778,
+     "h": 82.963,
+     "poly": [
+      [
+       11.111,
+       6.667
+      ],
+      [
+       88.889,
+       6.667
+      ],
+      [
+       88.889,
+       89.63
+      ],
+      [
+       11.111,
+       89.63
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "image": "pages/strana-37.jpg",
+   "style": "back",
+   "hotspots": [
+    {
+     "photo": 28,
+     "file": "photos/kud-si-poso-28.jpg",
+     "orig": "Bambi/Bambi_27_2341_Bec.jpg",
+     "x": 10.463,
+     "y": 8.889,
+     "w": 79.028,
+     "h": 47.407,
+     "poly": [
+      [
+       10.463,
+       8.889
+      ],
+      [
+       89.491,
+       8.889
+      ],
+      [
+       89.491,
+       56.296
+      ],
+      [
+       10.463,
+       56.296
+      ]
+     ],
+     "rotated": false
+    }
+   ]
+  }
+ ]
+}

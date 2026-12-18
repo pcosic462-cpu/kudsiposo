@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E0E">
+<title>KUD si poš'o? · Foto magazin · KSD Bambi Beč</title>
+<meta name="description" content="Foto magazin sa žurke KUD si poš'o? (11.12.2026, KSD Bambi Beč). Listaj strane i preuzmi svoje slike.">
+<meta property="og:title" content="KUD si poš'o? · Foto magazin">
+<meta property="og:description" content="Listaj sve slike i preuzmi svoje · 11.12.2026 · KSD Bambi Beč">
+<meta property="og:image" content="pages/strana-01.jpg">
+<link rel="icon" href="pages/strana-01.jpg">
+<style>
+  :root{
+    --bg:#0E0E0E; --txt:#F5F0E6; --muted:#A9A093; --red:#D7261E; --line:#2A2A2A;
+    --top:56px; --bot:64px; --banner:0px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    overscroll-behavior:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  [hidden]{display:none!important}
+
+  /* ---------- top bar ---------- */
+  .top{position:fixed;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;gap:8px;
+    padding:0 10px 0 16px;background:rgba(14,14,14,.94);border-bottom:1px solid var(--line);z-index:20}
+  .brand{font-weight:800;letter-spacing:.02em;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{color:var(--red)}
+  .spacer{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 13px;border-radius:8px;
+    border:1px solid #3A3A3A;font-weight:600;font-size:14px;white-space:nowrap;background:#171717}
+  .btn:hover{border-color:#666}
+  .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.red:hover{background:#e8322a}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn .lbl-short{display:none}
+
+  .banner{position:fixed;top:var(--top);left:0;right:0;height:32px;display:none;align-items:center;justify-content:center;
+    font-size:12.5px;color:var(--muted);background:#141414;border-bottom:1px solid var(--line);z-index:19;letter-spacing:.01em}
+
+  /* ---------- stage ---------- */
+  .stage{position:fixed;left:0;right:0;top:calc(var(--top) + var(--banner));bottom:var(--bot);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
+  .book{position:relative;display:flex;align-items:center;justify-content:center;gap:0}
+  .slot{position:relative;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#161616;flex:none}
+  .slot img.pg{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .slot.empty{background:transparent;box-shadow:none}
+  .spread .slot.left{box-shadow:-10px 10px 40px rgba(0,0,0,.6)}
+  .spread .slot.right{box-shadow:10px 10px 40px rgba(0,0,0,.6)}
+  .spread .slot.left::after,.spread .slot.right::before{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none;z-index:3}
+  .spread .slot.left::after{right:0;background:linear-gradient(to left,rgba(0,0,0,.35),rgba(0,0,0,0))}
+  .spread .slot.right::before{left:0;background:linear-gradient(to right,rgba(0,0,0,.35),rgba(0,0,0,0))}
+
+  /* page turn */
+  @keyframes turnN{from{opacity:.25;transform:perspective(1600px) rotateY(-14deg) translateX(3%)}to{opacity:1;transform:none}}
+  @keyframes turnP{from{opacity:.25;transform:perspective(1600px) rotateY(14deg) translateX(-3%)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:.2}to{opacity:1}}
+  .anim-next{animation:turnN .32s ease-out;transform-origin:left center}
+  .anim-prev{animation:turnP .32s ease-out;transform-origin:right center}
+  .anim-fade{animation:fadeIn .25s ease-out}
+  @media (prefers-reduced-motion:reduce){.anim-next,.anim-prev,.anim-fade{animation:none}}
+
+  /* hotspots */
+  .hs{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:zoom-in;z-index:4;outline:none}
+  .hs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+  .hs polygon{fill:rgba(215,38,30,0);stroke:rgba(255,255,255,0);stroke-width:3;vector-effect:non-scaling-stroke;transition:fill .15s,stroke .15s}
+  .hs .badge{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:var(--red);
+    display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.85);transition:opacity .15s,transform .15s;
+    box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
+  .hs .badge svg{position:static;width:19px;height:19px}
+  @media (hover:hover){
+    .hs:hover polygon,.hs:focus-visible polygon{fill:rgba(215,38,30,.10);stroke:#fff}
+    .hs:hover .badge,.hs:focus-visible .badge{opacity:1;transform:none}
+  }
+  .hs:active polygon{fill:rgba(215,38,30,.18);stroke:#fff}
+
+  /* arrows */
+  .arrow{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:10px;z-index:15;
+    display:flex;align-items:center;justify-content:center;background:rgba(30,30,30,.75);border:1px solid #333}
+  .arrow:hover{background:#262626}
+  .arrow[disabled]{opacity:.25;cursor:default}
+  .arrow svg{width:26px;height:26px}
+  .arrow.prev{left:10px}.arrow.next{right:10px}
+
+  /* ---------- bottom bar ---------- */
+  .bottom{position:fixed;left:0;right:0;bottom:0;height:var(--bot);display:flex;align-items:center;justify-content:center;gap:14px;
+    background:rgba(14,14,14,.94);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+  .counter{font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;min-width:90px;text-align:center;letter-spacing:.04em}
+  .navb{width:46px;height:42px;border-radius:8px;border:1px solid #3A3A3A;display:flex;align-items:center;justify-content:center;background:#171717}
+  .navb[disabled]{opacity:.3}
+  .navb svg{width:22px;height:22px}
+
+  /* ---------- overview ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(8,8,8,.97);z-index:40;display:flex;flex-direction:column}
+  .ov-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .ov-head h2{margin:0;font-size:19px;font-weight:800;flex:1}
+  .grid{flex:1;overflow:auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px 14px;align-content:start}
+  .thumb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0}
+  .thumb img{width:100%;aspect-ratio:1080/1350;object-fit:cover;display:block;border:2px solid transparent;border-radius:3px;background:#1a1a1a}
+  .thumb.cur img{border-color:var(--red)}
+  .thumb span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .thumb.cur span{color:var(--txt);font-weight:700}
+  .x{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;background:#1c1c1c;border:1px solid #333}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;background:rgba(5,5,5,.97);z-index:60;display:flex;flex-direction:column}
+  .lb-top{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;flex:none}
+  .lb-count{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);flex:1}
+  .lb-imgwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 8px}
+  .lb-imgwrap img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 8px 40px rgba(0,0,0,.7);transition:opacity .18s}
+  .lb-imgwrap img.loading{opacity:.35}
+  .lb .arrow{position:absolute;top:50%}
+  .lb .arrow.prev{left:12px}.lb .arrow.next{right:12px}
+  .lb-bot{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+  .dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:240px;height:54px;padding:0 26px;border-radius:10px;
+    background:var(--red);color:#fff;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.01em}
+  .dl:hover{background:#e8322a}
+  .dl svg{width:22px;height:22px}
+  .dl.busy{opacity:.7}
+  .note{font-size:12.5px;color:var(--muted);text-align:center}
+
+  .loading-msg{color:var(--muted);font-size:15px}
+
+  @media (max-width:760px){
+    :root{--banner:32px;--top:52px;--bot:58px}
+    .banner{display:flex}
+    .brand{font-size:15px}
+    .brand-sub{display:none}
+    .btn{height:36px;padding:0 10px;font-size:13px}
+    .btn .lbl-long{display:none}.btn .lbl-short{display:inline}
+    .arrow.side{display:none}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 10px;padding:12px}
+    .lb .arrow{width:42px;height:56px;background:rgba(20,20,20,.55)}
+  }
+  @media (min-width:761px){
+    .btn-mode{display:inline-flex}
+  }
+  .btn-mode{display:none}
+  @media (min-width:761px){ .btn-mode{display:inline-flex} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">KUD si poš'o?<span class="brand-sub"> <span>·</span> Foto magazin</span></div>
+  <div class="spacer"></div>
+  <button class="btn btn-mode" id="btnMode" type="button" aria-pressed="false" title="Promeni prikaz">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg>
+    <span id="modeLbl">Jedna strana</span>
+  </button>
+  <button class="btn" id="btnOverview" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    <span class="lbl-long">Pregled strana</span><span class="lbl-short">Pregled</span>
+  </button>
+  <a class="btn red" id="btnPdf" href="kud-si-poso-magazin.pdf" download="kud-si-poso-magazin.pdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+    <span class="lbl-long">Preuzmi PDF</span><span class="lbl-short">PDF</span>
+  </a>
+</header>
+
+<div class="banner">Listaj strane · Klikni na bilo koju sliku za preuzimanje</div>
+
+<main class="stage" id="stage">
+  <div class="book" id="book"><div class="loading-msg">Učitavanje…</div></div>
+</main>
+
+<button class="arrow side prev" id="prevSide" type="button" aria-label="Prethodna strana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="arrow side next" id="nextSide" type="button" aria-label="Sledeća strana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+
+<footer class="bottom">
+  <button class="navb" id="prevBtn" type="button" aria-label="Prethodna strana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="counter" id="counter">– / –</div>
+  <button class="navb" id="nextBtn" type="button" aria-label="Sledeća strana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</footer>
+
+<!-- overview -->
+<div class="overlay" id="overview" hidden>
+  <div class="ov-head">
+    <h2>Pregled strana</h2>
+    <button class="x" id="ovClose" type="button" aria-label="Zatvori">&times;</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Slika">
+  <div class="lb-top">
+    <div class="lb-count" id="lbCount"></div>
+    <a class="btn" id="lbOpen" download href="#" target="_blank" rel="noopener">Otvori original</a>
+    <button class="x" id="lbClose" type="button" aria-label="Zatvori">&times;</button>
+  </div>
+  <div class="lb-imgwrap" id="lbWrap">
+    <img id="lbImg" alt="Slika sa žurke" draggable="false">
+    <button class="arrow prev" id="lbPrev" type="button" aria-label="Prethodna slika"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="arrow next" id="lbNext" type="button" aria-label="Sledeća slika"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="lb-bot">
+    <a class="dl" id="lbDl" href="#" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+      <span>Preuzmi sliku</span>
+    </a>
+    <div class="note" id="lbNote">Puna originalna veličina.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var PW = 1080, PH = 1350, RATIO = PW / PH;
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  var $ = function(id){ return document.getElementById(id); };
+  var stage = $('stage'), book = $('book'), counter = $('counter');
+
+  var DATA = null, N = 0;
+  var photos = [];          // ordered list of unique photo files (reading order)
+  var photoIndex = {};
+  var cur = 1;              // current page (1-based); in spread mode = left/first visible page
+  var spreadPref = true;    // user preference on wide screens
+  var wide = false;
+
+  function isSpread(){ return wide && spreadPref; }
+
+  // views: list of arrays of page numbers
+  function buildViews(){
+    var v = [];
+    if (!isSpread()){ for (var p = 1; p <= N; p++) v.push([p]); return v; }
+    v.push([1]);
+    var p = 2;
+    while (p <= N){
+      if (p === N){ v.push([p]); break; }          // back cover alone
+      if (p + 1 === N){ v.push([p]); v.push([N]); break; } // odd count: page before back cover alone, back cover alone
+      v.push([p, p + 1]); p += 2;
+    }
+    return v;
+  }
+  function viewIndexOf(page, views){
+    for (var i = 0; i < views.length; i++) if (views[i].indexOf(page) >= 0) return i;
+    return 0;
+  }
+
+  function pageData(p){ return DATA.pages[p - 1]; }
+  function pageSrc(p){ return 'pages/strana-' + String(p).padStart(2, '0') + '.jpg'; }
+
+  var DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>';
+
+  function makeSlot(p, cls, w, h){
+    var slot = document.createElement('div');
+    slot.className = 'slot' + (cls ? ' ' + cls : '');
+    slot.style.width = w + 'px'; slot.style.height = h + 'px';
+    if (!p){ slot.classList.add('empty'); return slot; }
+    var img = document.createElement('img');
+    img.className = 'pg'; img.src = pageSrc(p); img.alt = 'Strana ' + p; img.decoding = 'async';
+    slot.appendChild(img);
+    var pd = pageData(p);
+    (pd.hotspots || []).forEach(function(hs){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hs';
+      b.style.left = hs.x + '%'; b.style.top = hs.y + '%'; b.style.width = hs.w + '%'; b.style.height = hs.h + '%';
+      b.setAttribute('aria-label', 'Otvori i preuzmi sliku');
+      var pts = hs.poly.map(function(c){
+        var lx = (c[0] - hs.x) / hs.w * 100, ly = (c[1] - hs.y) / hs.h * 100;
+        return lx.toFixed(2) + ',' + ly.toFixed(2);
+      }).join(' ');
+      var svg = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="' + pts + '"/></svg>';
+      b.innerHTML = svg + '<span class="badge">' + DL_ICON + '</span>';
+      if (hs.rotated){
+        var cp = hs.poly.map(function(c){
+          return ((c[0] - hs.x) / hs.w * 100).toFixed(2) + '% ' + ((c[1] - hs.y) / hs.h * 100).toFixed(2) + '%';
+        }).join(', ');
+        b.style.clipPath = 'polygon(' + cp + ')';
+        b.style.webkitClipPath = 'polygon(' + cp + ')';
+      }
+      // badge placed at polygon centroid-ish: bottom-right of bbox is fine
+      b.addEventListener('click', function(e){ e.stopPropagation(); openLb(hs.file); });
+      slot.appendChild(b);
+    });
+    return slot;
+  }
+
+  var lastViewKey = '';
+  function render(anim){
+    if (!DATA) return;
+    var views = buildViews();
+    var vi = viewIndexOf(cur, views);
+    var view = views[vi];
+    cur = view[0];
+
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var padX = wide ? 76 : 10, padY = wide ? 22 : 10;
+    var availW = sw - padX * 2, availH = sh - padY * 2;
+    var slots = isSpread() ? 2 : 1;
+    var h = Math.min(availH, availW / (RATIO * slots));
+    var w = h * RATIO;
+    h = Math.floor(h); w = Math.floor(w);
+
+    book.innerHTML = '';
+    book.className = 'book' + (isSpread() ? ' spread' : '');
+    if (isSpread()){
+      if (view.length === 1){
+        // cover alone -> right side; back cover alone -> left side
+        if (view[0] === 1){ book.appendChild(makeSlot(0, 'left', w, h)); book.appendChild(makeSlot(1, 'right', w, h)); }
+        else { book.appendChild(makeSlot(view[0], 'left', w, h)); book.appendChild(makeSlot(0, 'right', w, h)); }
+      } else {
+        book.appendChild(makeSlot(view[0], 'left', w, h));
+        book.appendChild(makeSlot(view[1], 'right', w, h));
+      }
+    } else {
+      book.appendChild(makeSlot(view[0], '', w, h));
+    }
+    if (anim){
+      book.classList.remove('anim-next', 'anim-prev', 'anim-fade');
+      void book.offsetWidth;
+      book.classList.add(anim === 'next' ? 'anim-next' : anim === 'prev' ? 'anim-prev' : 'anim-fade');
+    }
+
+    counter.textContent = view.length === 2 ? (view[0] + '–' + view[1] + ' / ' + N) : (view[0] + ' / ' + N);
+    var atStart = vi === 0, atEnd = vi === views.length - 1;
+    ['prevSide', 'prevBtn'].forEach(function(id){ $(id).disabled = atStart; });
+    ['nextSide', 'nextBtn'].forEach(function(id){ $(id).disabled = atEnd; });
+    $('modeLbl').textContent = spreadPref ? 'Jedna strana' : 'Dve strane';
+    $('btnMode').setAttribute('aria-pressed', String(isSpread()));
+
+    // preload neighbours
+    [vi - 1, vi + 1].forEach(function(j){
+      if (j < 0 || j >= views.length) return;
+      views[j].forEach(function(p){ var im = new Image(); im.src = pageSrc(p); });
+    });
+    try { history.replaceState(null, '', '#strana-' + cur); } catch(e){}
+  }
+
+  function go(dir){
+    var views = buildViews();
+    var vi = viewIndexOf(cur, views) + dir;
+    if (vi < 0 || vi >= views.length) return;
+    cur = views[vi][0];
+    render(dir > 0 ? 'next' : 'prev');
+  }
+  function jump(p){
+    cur = Math.max(1, Math.min(N, p));
+    render('fade');
+  }
+
+  ['prevSide', 'prevBtn'].forEach(function(id){ $(id).addEventListener('click', function(){ go(-1); }); });
+  ['nextSide', 'nextBtn'].forEach(function(id){ $(id).addEventListener('click', function(){ go(1); }); });
+
+  $('btnMode').addEventListener('click', function(){ spreadPref = !spreadPref; render('fade'); });
+
+  // keyboard
+  document.addEventListener('keydown', function(e){
+    if (!$('lb').hidden){
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') lbStep(-1);
+      else if (e.key === 'ArrowRight') lbStep(1);
+      return;
+    }
+    if (!$('overview').hidden){ if (e.key === 'Escape') closeOverview(); return; }
+    if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'ArrowRight' || e.key === ' ') { go(1); e.preventDefault(); }
+    else if (e.key === 'Home') jump(1);
+    else if (e.key === 'End') jump(N);
+  });
+
+  // swipe + edge tap
+  var t0 = null;
+  stage.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { t0 = null; return; }
+    t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), target: e.target };
+  }, { passive: true });
+  stage.addEventListener('touchend', function(e){
+    if (!t0) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - t0.x, dy = t.clientY - t0.y, dt = Date.now() - t0.t;
+    var target = t0.target; t0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 800){ go(dx < 0 ? 1 : -1); return; }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && dt < 400){
+      if (target.closest && target.closest('.hs')) return;  // photo tap -> lightbox
+      var r = stage.getBoundingClientRect();
+      var x = t.clientX - r.left;
+      if (x < r.width * 0.18) go(-1);
+      else if (x > r.width * 0.82) go(1);
+    }
+  }, { passive: true });
+  // desktop click on empty stage edges (outside the page)
+  stage.addEventListener('click', function(e){
+    if (e.target.closest('.hs') || e.target.closest('.slot:not(.empty)')) return;
+    var bk = book.getBoundingClientRect();
+    if (e.clientX < bk.left) go(-1); else if (e.clientX > bk.right) go(1);
+  });
+
+  // ---------- overview ----------
+  var gridBuilt = false;
+  function openOverview(){
+    var g = $('grid');
+    if (!gridBuilt){
+      for (var p = 1; p <= N; p++){
+        (function(p){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'thumb'; b.dataset.page = p;
+          var im = document.createElement('img'); im.loading = 'lazy'; im.src = pageSrc(p); im.alt = 'Strana ' + p;
+          var s = document.createElement('span'); s.textContent = p;
+          b.appendChild(im); b.appendChild(s);
+          b.addEventListener('click', function(){ closeOverview(); jump(p); });
+          g.appendChild(b);
+        })(p);
+      }
+      gridBuilt = true;
+    }
+    var views = buildViews(), view = views[viewIndexOf(cur, views)];
+    Array.prototype.forEach.call(g.children, function(b){ b.classList.toggle('cur', view.indexOf(+b.dataset.page) >= 0); });
+    $('overview').hidden = false;
+    var c = g.querySelector('.thumb.cur'); if (c) c.scrollIntoView({ block: 'center' });
+  }
+  function closeOverview(){ $('overview').hidden = true; }
+  $('btnOverview').addEventListener('click', openOverview);
+  $('ovClose').addEventListener('click', closeOverview);
+
+  // ---------- lightbox ----------
+  var lbIdx = -1;
+  var lb = $('lb'), lbImg = $('lbImg');
+  function dlName(file){ return file.split('/').pop(); }
+  function showLb(){
+    var file = photos[lbIdx];
+    lbImg.classList.add('loading');
+    lbImg.onload = function(){ lbImg.classList.remove('loading'); };
+    lbImg.src = file;
+    $('lbCount').textContent = 'Slika ' + (lbIdx + 1) + ' / ' + photos.length;
+    $('lbDl').href = file; $('lbDl').setAttribute('download', dlName(file));
+    $('lbOpen').href = file;
+    [lbIdx - 1, lbIdx + 1].forEach(function(j){ if (j >= 0 && j < photos.length){ var im = new Image(); im.src = photos[j]; } });
+  }
+  function openLb(file){
+    lbIdx = photoIndex[file];
+    if (lbIdx === undefined) return;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    showLb();
+  }
+  function closeLb(){ lb.hidden = true; }
+  function lbStep(d){
+    var j = lbIdx + d;
+    if (j < 0 || j >= photos.length) return;
+    lbIdx = j; showLb();
+  }
+  $('lbClose').addEventListener('click', closeLb);
+  $('lbPrev').addEventListener('click', function(){ lbStep(-1); });
+  $('lbNext').addEventListener('click', function(){ lbStep(1); });
+  $('lbWrap').addEventListener('click', function(e){ if (e.target === $('lbWrap')) closeLb(); });
+
+  // swipe inside lightbox
+  var l0 = null;
+  lb.addEventListener('touchstart', function(e){ if (e.touches.length === 1) l0 = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
+  lb.addEventListener('touchend', function(e){
+    if (!l0) return;
+    var t = e.changedTouches[0], dx = t.clientX - l0.x, dy = t.clientY - l0.y; l0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) lbStep(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  // download via fetch -> blob (reliable filename), fallback: open original
+  $('lbDl').addEventListener('click', function(e){
+    var file = photos[lbIdx];
+    if (!window.fetch || !window.Blob || !('download' in document.createElement('a'))) return; // native link
+    e.preventDefault();
+    var btn = $('lbDl'); btn.classList.add('busy');
+    fetch(file).then(function(r){ if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function(blob){
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = dlName(file); a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 4000);
+      btn.classList.remove('busy');
+    }).catch(function(){
+      btn.classList.remove('busy');
+      window.open(file, '_blank');
+    });
+  });
+  if (isIOS) $('lbNote').textContent = 'Puna originalna veličina. Na iPhone-u možeš i zadržati prst na slici → Sačuvaj.';
+
+  // ---------- layout ----------
+  function updateWide(){
+    var w = window.innerWidth, h = window.innerHeight;
+    wide = w >= 1000 && w / h >= 1.15;
+  }
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ updateWide(); render(); }, 80); });
+
+  // ---------- start ----------
+  fetch('data/pages.json', { cache: 'no-cache' }).then(function(r){ return r.json(); }).then(function(d){
+    DATA = d; N = d.pages.length;
+    d.pages.forEach(function(p){
+      (p.hotspots || []).forEach(function(h){
+        if (!(h.file in photoIndex)){ photoIndex[h.file] = photos.length; photos.push(h.file); }
+      });
+    });
+    var m = /#strana-(\d+)/.exec(location.hash);
+    if (m) cur = Math.max(1, Math.min(N, +m[1]));
+    updateWide();
+    render();
+  }).catch(function(){
+    book.innerHTML = '<div class="loading-msg">Magazin se nije učitao. Osveži stranicu.</div>';
+  });
+})();
+</script>
+</body>
+</html>
