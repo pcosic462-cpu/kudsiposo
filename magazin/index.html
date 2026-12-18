@@ -131,6 +131,7 @@
   .lb .arrow{position:absolute;top:50%}
   .lb .arrow.prev{left:12px}.lb .arrow.next{right:12px}
   .lb-bot{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+  .lb-kud{font-size:15px;font-weight:700;letter-spacing:.03em;color:#f6efe6;text-align:center;margin-bottom:2px}
   .dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:240px;height:54px;padding:0 26px;border-radius:10px;
     background:var(--red);color:#fff;font-weight:800;font-size:18px;text-decoration:none;letter-spacing:.01em}
   .dl:hover{background:#e8322a}
@@ -214,6 +215,7 @@
     <button class="arrow next" id="lbNext" type="button" aria-label="Sledeća slika"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="lb-bot">
+    <div class="lb-kud" id="lbKud" hidden></div>
     <a class="dl" id="lbDl" href="#" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
       <span>Preuzmi sliku</span>
@@ -234,6 +236,7 @@
   var DATA = null, N = 0;
   var photos = [];          // ordered list of unique photo files (reading order)
   var photoIndex = {};
+  var photoKud = {};
   var cur = 1;              // current page (1-based); in spread mode = left/first visible page
   var spreadPref = true;    // user preference on wide screens
   var wide = false;
@@ -552,6 +555,7 @@
     lbImg.onload = function(){ lbImg.classList.remove('loading'); };
     lbImg.src = file;
     $('lbCount').textContent = 'Slika ' + (lbIdx + 1) + ' / ' + photos.length;
+    var kud = photoKud[file] || ''; $('lbKud').textContent = kud; $('lbKud').hidden = !kud;
     $('lbDl').href = file; $('lbDl').setAttribute('download', dlName(file));
     $('lbOpen').href = file;
     [lbIdx - 1, lbIdx + 1].forEach(function(j){ if (j >= 0 && j < photos.length){ var im = new Image(); im.src = photos[j]; } });
@@ -617,6 +621,7 @@
     d.pages.forEach(function(p){
       (p.hotspots || []).forEach(function(h){
         if (!(h.file in photoIndex)){ photoIndex[h.file] = photos.length; photos.push(h.file); }
+        if (h.kud) photoKud[h.file] = h.kud;
       });
     });
     var m = /#strana-(\d+)/.exec(location.hash);
