@@ -62,6 +62,23 @@
   .anim-fade{animation:fadeIn .25s ease-out}
   @media (prefers-reduced-motion:reduce){.anim-next,.anim-prev,.anim-fade{animation:none}}
 
+
+  /* ---------- 3D page flip ---------- */
+  .book{perspective:2600px;perspective-origin:50% 50%}
+  .book.single{perspective:1500px}
+  .book.flipping .hs{pointer-events:none}
+  .leaf,.under,.ushadow{position:absolute;pointer-events:none}
+  .leaf{z-index:12;transform-style:preserve-3d;will-change:transform}
+  .under{z-index:6;background:var(--bg)}
+  .under img,.face img{display:block;width:100%;height:100%;object-fit:fill}
+  .ushadow{z-index:7}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#161616;
+    box-shadow:0 10px 40px rgba(0,0,0,.55)}
+  .face.blank{background:#1b1b1b}
+  .face.back{transform:rotateY(180deg)}
+  .face .shade,.face .spec{position:absolute;inset:0;opacity:0}
+  .face .spec{background:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 65%)}
+
   /* hotspots */
   .hs{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:zoom-in;z-index:4;outline:none}
   .hs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -280,6 +297,107 @@
     return slot;
   }
 
+
+  // ---------- 3D page flip ----------
+  var lastView = null, lastMode = null, flip = null;
+  var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var EASE = 'cubic-bezier(.45,.05,.22,1)';
+  function endFlip(){
+    if (!flip) return;
+    var f = flip; flip = null;
+    f.anims.forEach(function(a){ try { a.cancel(); } catch(e){} });
+    f.els.forEach(function(e){ e.remove(); });
+    book.classList.remove('flipping');
+  }
+  function el(cls, x, y, w, h){
+    var d = document.createElement('div'); d.className = cls;
+    d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.width = w + 'px'; d.style.height = h + 'px';
+    return d;
+  }
+  function pageImg(p){ var im = document.createElement('img'); im.src = pageSrc(p); im.alt = ''; im.decoding = 'sync'; im.draggable = false; return im; }
+  function mkFace(p, back){
+    var d = document.createElement('div'); d.className = 'face' + (back ? ' back' : '');
+    if (p) d.appendChild(pageImg(p)); else d.classList.add('blank');
+    var sh = document.createElement('div'); sh.className = 'shade'; d.appendChild(sh);
+    var sp = document.createElement('div'); sp.className = 'spec'; d.appendChild(sp);
+    return d;
+  }
+  function sides(v){
+    if (v.length === 2) return { L: v[0], R: v[1] };
+    return v[0] === 1 ? { L: 0, R: 1 } : { L: v[0], R: 0 };
+  }
+  function startFlip(dir, oldView, newView, w, h){
+    if (!window.Element || !Element.prototype.animate) return false;
+    var slots = book.querySelectorAll('.slot');
+    var f = { anims: [], els: [] };
+    var dur, leaf, a;
+    function add(e){ book.appendChild(e); f.els.push(e); return e; }
+    function anim(e, kf, o){ var x = e.animate(kf, o); f.anims.push(x); return x; }
+    if (isSpread()){
+      var o = sides(oldView), n = sides(newView);
+      var Ls = slots[0], Rs = slots[1];
+      dur = 560;
+      var opt = { duration: dur, easing: EASE, fill: 'forwards' };
+      if (dir > 0){
+        if (!o.R || !n.L) return false;
+        var cv = add(el('under', Ls.offsetLeft, Ls.offsetTop, w, h)); if (o.L) cv.appendChild(pageImg(o.L)); else cv.style.background = 'transparent', cv.style.backdropFilter = 'none';
+        if (!o.L){ cv.style.background = getComputedStyle(document.body).backgroundColor; }
+        var us = add(el('ushadow', Rs.offsetLeft, Rs.offsetTop, w, h));
+        us.style.background = 'linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,.15) 40%,rgba(0,0,0,0))';
+        anim(us, [{ opacity: 1 }, { opacity: 0 }], opt);
+        leaf = add(el('leaf', Rs.offsetLeft, Rs.offsetTop, w, h));
+        leaf.style.transformOrigin = '0 50%';
+        var fr = mkFace(o.R, false), bk = mkFace(n.L, true);
+        leaf.appendChild(fr); leaf.appendChild(bk);
+        fr.querySelector('.shade').style.background = 'linear-gradient(to right,rgba(0,0,0,.6),rgba(0,0,0,.1))';
+        bk.querySelector('.shade').style.background = 'linear-gradient(to left,rgba(0,0,0,.6),rgba(0,0,0,.1))';
+        a = anim(leaf, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }], opt);
+      } else {
+        if (!o.L || !n.R) return false;
+        var cv2 = add(el('under', Rs.offsetLeft, Rs.offsetTop, w, h)); if (o.R) cv2.appendChild(pageImg(o.R));
+        var us2 = add(el('ushadow', Ls.offsetLeft, Ls.offsetTop, w, h));
+        us2.style.background = 'linear-gradient(to left,rgba(0,0,0,.55),rgba(0,0,0,.15) 40%,rgba(0,0,0,0))';
+        anim(us2, [{ opacity: 1 }, { opacity: 0 }], opt);
+        leaf = add(el('leaf', Ls.offsetLeft, Ls.offsetTop, w, h));
+        leaf.style.transformOrigin = '100% 50%';
+        var fr2 = mkFace(o.L, false), bk2 = mkFace(n.R, true);
+        leaf.appendChild(fr2); leaf.appendChild(bk2);
+        fr2.querySelector('.shade').style.background = 'linear-gradient(to left,rgba(0,0,0,.6),rgba(0,0,0,.1))';
+        bk2.querySelector('.shade').style.background = 'linear-gradient(to right,rgba(0,0,0,.6),rgba(0,0,0,.1))';
+        a = anim(leaf, [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], opt);
+      }
+      var shOpt = { duration: dur, easing: EASE, fill: 'forwards' };
+      leaf.querySelectorAll('.face').forEach(function(fc, k){
+        anim(fc.querySelector('.shade'), k === 0 ? [{ opacity: 0 }, { opacity: .85 }] : [{ opacity: .85 }, { opacity: 0 }], shOpt);
+        anim(fc.querySelector('.spec'), [{ opacity: 0, transform: 'translateX(-60%)' }, { opacity: 1, offset: .5 }, { opacity: 0, transform: 'translateX(60%)' }], shOpt);
+      });
+    } else {
+      var S = slots[0], op = oldView[0], np = newView[0];
+      dur = 440;
+      var o1 = { duration: dur, easing: EASE, fill: 'forwards' };
+      var lf = el('leaf', S.offsetLeft, S.offsetTop, w, h);
+      lf.style.transformOrigin = '0 50%';
+      var face = mkFace(dir > 0 ? op : np, false), back = mkFace(0, true);
+      lf.appendChild(face); lf.appendChild(back);
+      face.querySelector('.shade').style.background = 'linear-gradient(to right,rgba(0,0,0,.55),rgba(0,0,0,.05))';
+      if (dir < 0){ var cvm = add(el('under', S.offsetLeft, S.offsetTop, w, h)); cvm.appendChild(pageImg(op)); }
+      var usm = add(el('ushadow', S.offsetLeft, S.offsetTop, w, h));
+      usm.style.background = 'linear-gradient(to right,rgba(0,0,0,.6),rgba(0,0,0,.2) 50%,rgba(0,0,0,0))';
+      add(lf); leaf = lf;
+      var kf = [{ transform: 'rotateY(0deg)', opacity: 1 }, { transform: 'rotateY(-80deg)', opacity: 1, offset: .7 }, { transform: 'rotateY(-110deg)', opacity: 0 }];
+      if (dir < 0) kf = kf.slice().reverse().map(function(k, i){ var c = {}; for (var q in k) if (q !== 'offset') c[q] = k[q]; if (i === 1) c.offset = .3; return c; });
+      a = anim(lf, kf, o1);
+      anim(usm, dir > 0 ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1, offset: .6 }, { opacity: 0 }], o1);
+      anim(face.querySelector('.shade'), dir > 0 ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], o1);
+      anim(face.querySelector('.spec'), [{ opacity: 0, transform: 'translateX(-60%)' }, { opacity: .8, offset: .5 }, { opacity: 0, transform: 'translateX(60%)' }], o1);
+    }
+    flip = f;
+    book.classList.add('flipping');
+    a.onfinish = function(){ if (flip === f) endFlip(); };
+    return true;
+  }
+  window.__flipState = function(){ return { flipping: !!flip, leaves: book.querySelectorAll('.leaf').length, cur: cur, counter: counter.textContent }; };
+
   var lastViewKey = '';
   function render(anim){
     if (!DATA) return;
@@ -296,8 +414,11 @@
     var w = h * RATIO;
     h = Math.floor(h); w = Math.floor(w);
 
+    endFlip();
+    var oldView = lastView, oldMode = lastMode;
+    lastView = view.slice(); lastMode = isSpread();
     book.innerHTML = '';
-    book.className = 'book' + (isSpread() ? ' spread' : '');
+    book.className = 'book' + (isSpread() ? ' spread' : ' single');
     if (isSpread()){
       if (view.length === 1){
         // cover alone -> right side; back cover alone -> left side
@@ -309,6 +430,10 @@
       }
     } else {
       book.appendChild(makeSlot(view[0], '', w, h));
+    }
+    if (anim === 'next' || anim === 'prev'){
+      var ok = !RM.matches && oldView && oldMode === isSpread() && startFlip(anim === 'next' ? 1 : -1, oldView, view, w, h);
+      anim = ok ? null : 'fade';
     }
     if (anim){
       book.classList.remove('anim-next', 'anim-prev', 'anim-fade');
@@ -324,7 +449,7 @@
     $('btnMode').setAttribute('aria-pressed', String(isSpread()));
 
     // preload neighbours
-    [vi - 1, vi + 1].forEach(function(j){
+    [vi - 2, vi - 1, vi + 1, vi + 2].forEach(function(j){
       if (j < 0 || j >= views.length) return;
       views[j].forEach(function(p){ var im = new Image(); im.src = pageSrc(p); });
     });
